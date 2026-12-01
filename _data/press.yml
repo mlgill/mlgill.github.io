@@ -2,6 +2,17 @@
 # visible: false to hide entry everywhere (archived)
 # selected: true to include in abbreviated CV
 
+- title: "NVIDIA LitmusBench v0.2: Chemistry Reasoning Dataset"
+  venue: "NVIDIA Newsroom"
+  type: "Release Announcement"
+  year: 2026
+  description: "I lead development of LitmusBench at NVIDIA. Released as part of Nemotron for Science, v0.2 includes nearly 50,000 questions for training and evaluating language models on chemistry reasoning."
+  visible: true
+  selected: true
+  links:
+    article: https://nvidianews.nvidia.com/news/nvidia-introduces-nemotron-for-science-to-accelerate-discoveries-with-agents
+    huggingface: https://huggingface.co/datasets/nvidia/Nemotron-RL-litmus-bench-v0.2
+
 - title: "NVIDIA Litmus Bench v0.1: Chemistry Reasoning Dataset and Benchmark"
   venue: "NVIDIA Health"
   type: "Release Announcement"
