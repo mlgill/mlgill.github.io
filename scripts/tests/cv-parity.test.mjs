@@ -12,12 +12,11 @@ const conciseRoutes = [
   { route: "/cv/concise/print/", selector: "#content" },
 ];
 
-const selectedKeys = new Set(
-  bibliographyFields()
-    .filter((entry) => entry.selected)
-    .map((entry) => entry.key)
-);
-const publications = renderedPublications().map((entry) => ({ title: entry.title, selected: selectedKeys.has(entry.key) }));
+const publicationFields = new Map(bibliographyFields().map((entry) => [entry.key, entry]));
+const publications = renderedPublications().map(({ title, key }) => {
+  const { cvVisible, selected } = publicationFields.get(key);
+  return { title, visible: cvVisible, selected };
+});
 
 const records = [
   ...flatRecords("education", readYaml("_data/education.yml"), (entry) => `${entry.year} ${entry.title} ${entry.institution}, ${entry.location}`),

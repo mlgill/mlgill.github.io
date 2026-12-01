@@ -94,6 +94,7 @@ export function bibliographyFields() {
       }
       return {
         key: keyMatch[1],
+        cvVisible: !/^\s*cv\s*=\s*\{false\}/m.test(block),
         selected: /^\s*selected\s*=\s*\{true\}/m.test(block),
         recent: /^\s*recent\s*=\s*\{true\}/m.test(block),
         pdf: block.match(/^\s*pdf\s*=\s*\{([^}]*)\}/m)?.[1] ?? null,

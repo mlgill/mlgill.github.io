@@ -44,9 +44,9 @@ __{{ exp.title }}__, {{ exp.institution }}
 ## Publications
 
 {% if include.selected_only == true %}
-{% bibliography --template cv_bib --group_by none --query @*[selected=true] %}
+{% bibliography --template cv_bib --group_by none --query @*[selected=true,cv!=false] %}
 {% else %}
-{% bibliography --template cv_bib --group_by none %}
+{% bibliography --template cv_bib --group_by none --query @*[cv!=false] %}
 {% endif %}
 
 ### Patents
