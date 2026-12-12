@@ -15,6 +15,7 @@ const importantRoutes = [
   { route: "/presentations/", selector: ".post", text: "presentations" },
   { route: "/patents/", selector: ".post", text: "patents" },
   { route: "/press/", selector: ".post", text: "press" },
+  { route: "/projects/", selector: ".post", text: "projects" },
 ];
 
 test("production build contains every important route", async (t) => {
@@ -31,7 +32,7 @@ test("production build contains every important route", async (t) => {
 });
 
 test("theme demonstration routes are excluded from the published site", () => {
-  for (const route of ["/blog/", "/books/", "/news/", "/people/", "/projects/", "/repositories/", "/teaching/"]) {
+  for (const route of ["/blog/", "/books/", "/news/", "/people/", "/repositories/", "/teaching/"]) {
     assert.equal(fs.existsSync(path.dirname(routeFile(route))), false, `${route} and its child pages should not be published`);
   }
 });

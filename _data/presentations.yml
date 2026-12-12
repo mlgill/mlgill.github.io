@@ -52,7 +52,7 @@
       location: "Virtual"
       authors: ""
       visible: true
-      selected: true
+      selected: false
       links: {}
 
     - title: "Accelerating Drug Discovery with Clara Discovery and MegaMolBART"
@@ -62,7 +62,7 @@
       location: "Virtual"
       authors: ""
       visible: true
-      selected: true
+      selected: false
       links:
         slides: /assets/pdf/presentations/2021_GillMichelle_RSCAIChemistry.pdf
 
@@ -90,7 +90,7 @@
       location: "New York, NY"
       authors: ""
       visible: true
-      selected: true
+      selected: false
       links:
         slides: /assets/pdf/presentations/2019_GillMichelle_NYC_R_Keynote.pdf
 
@@ -112,7 +112,7 @@
       location: "New York, NY"
       authors: "Alix Lacoste and <u>Michelle Gill</u>"
       visible: true
-      selected: true
+      selected: false
       links:
         abstract: https://www.meetup.com/New-York-Area-Group-for-Informatics-and-Modeling/events/258069925/
 
@@ -125,7 +125,7 @@
       location: "Montreal, Canada"
       authors: "Amir Saffari, Dan Neil, Alix Lacoste, and <u>Michelle Gill</u>"
       visible: true
-      selected: true
+      selected: false
       links:
         abstract: https://nips.cc/Expo/Conferences/2018/Schedule?talk_id=20
 
@@ -149,7 +149,7 @@
       location: "Upton, NY"
       authors: ""
       visible: true
-      selected: true
+      selected: false
       links:
         slides: /assets/pdf/presentations/2018_GillMichelle_Brookhaven.pdf
 
@@ -162,7 +162,7 @@
       location: "Austin, TX"
       authors: ""
       visible: true
-      selected: true
+      selected: false
       links:
         slides: /assets/pdf/presentations/2017_GillMichelle_SciPy_WINE-O_AI.pdf
         video: https://www.youtube.com/watch?v=3CUWMZ1304I
@@ -177,7 +177,7 @@
       location: "New Haven, CT"
       authors: ""
       visible: true
-      selected: true
+      selected: false
       links:
         slides: /assets/pdf/presentations/2006_GillMichelle_ThesisDefense.pdf
         thesis: /assets/pdf/GillMichelle_Thesis.pdf

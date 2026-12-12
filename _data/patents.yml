@@ -30,25 +30,25 @@
       authors: "Livne, M., <u>Gill, M.L.</u>"
       details: "US Patent Application No. 18/957,301; Filing Date: 2024/11/22"
       visible: true
-      selected: true
+      selected: false
 
     - title: "Contrastive Framework for Unified Generative and Discriminative Representation Learning"
       authors: "Livne, M., <u>Gill, M.L.</u>"
       details: "US Patent Application No. 18/957,294; Filing Date: 2024/11/22"
       visible: true
-      selected: true
+      selected: false
 
     - title: "Efficient Data Loading for Deep Learning Workloads"
       authors: "Darabi, S., Korshunova, M., Grewal, J., <u>Gill, M.L.</u>, Morkisz, P."
       details: "US Patent Application No. 18/885,428; Filing Date: 2024/09/13"
       visible: true
-      selected: true
+      selected: false
 
     - title: "Guardrails for Molecular Generation"
       authors: "Korshunova, M., Peng, Y., Zhou, G., Rvachov, T., <u>Gill, M.L.</u>, Kucukbenli, E., Israeli, Y."
       details: "US Patent Application No. 18/807,805; Filing Date: 2024/08/16"
       visible: true
-      selected: true
+      selected: false
 
     - title: "Guardrails for Conditional Molecular Generation"
       authors: "Korshunova, M., Peng, Y., Zhou, G., Rvachov, T., <u>Gill, M.L.</u>, Kucukbenli, E., Israeli, Y."
@@ -80,4 +80,4 @@
       authors: "Livne, M., Reidenbach, D., <u>Gill, M.L.</u>, Ilango, R., Israeli, Y."
       details: "US Patent Application No. 18/450,745; Filing Date: 2023/08/16"
       visible: true
-      selected: true
+      selected: false

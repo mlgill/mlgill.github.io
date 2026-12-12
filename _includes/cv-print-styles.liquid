@@ -84,10 +84,10 @@ body {
 
 p {
   position: relative;
-  left: 18%;
+  left: 17.5%;
   margin-bottom: 0.2em;
   margin-right: 0;
-  width: 58%;
+  width: 66%;
 }
 
 /* Keep each entry title with the details that follow it in printed CVs. */
@@ -113,18 +113,18 @@ code {
 p code {
   position: absolute;
   text-align: right;
-  right: -32%;
+  right: -22.7%;
 }
 
 p + p {
-  margin-top: 0.8em;
+  margin-top: 0.5em;
 }
 
 ul {
   position: relative;
-  left: 18%;
-  width: 72%;
-  margin-bottom: 1em;
+  left: 17.5%;
+  width: 76%;
+  margin-bottom: 0.6em;
 }
 
 li p {
@@ -152,7 +152,7 @@ h1 {
   font-weight: 300;
   line-height: 1em;
   position: relative;
-  left: 18%;
+  left: 17.5%;
   color: #880000;
 }
 
@@ -170,11 +170,14 @@ h1 + p {
 h2 {
   font-size: 1.1em;
   color: #880000;
-  margin-top: 2em;
+  margin-top: 1em;
   position: relative;
   top: 1.2em;
   text-align: right;
   width: 14%;
+  /* One line of flow height: a wrapped heading keeps its first line beside the first content line. */
+  line-height: 1.3;
+  height: 1.3em;
 }
 
 h3 {
@@ -196,10 +199,19 @@ a:hover {
   color: #39f;
 }
 
+#cvnote {
+  margin-top: 0.5em;
+  position: relative;
+  left: 17.5%;
+  width: 76%;
+  color: #888;
+  font-size: 90%;
+}
+
 #email {
   margin-top: 1em;
   position: relative;
-  left: 18%;
+  left: 17.5%;
   color: #888;
   font-family: Monaco, Menlo, monospace, sans-serif;
   font-size: 90%;
@@ -212,7 +224,7 @@ a:hover {
 #webaddress {
   margin-top: 0.3em;
   position: relative;
-  left: 18%;
+  left: 17.5%;
   color: #888;
   font-family: Monaco, Menlo, monospace, sans-serif;
   font-size: 90%;
@@ -241,18 +253,18 @@ ol.bibliography {
 }
 
 ol.bibliography li {
-  margin-bottom: 0.5em;
+  margin-bottom: 0.3em;
 }
 
 ol.bibliography li p {
-  left: 18%;
-  width: 58%;
+  left: 17.5%;
+  width: 66%;
 }
 
 ol.bibliography li .publication-entry {
   position: relative;
-  left: 18%;
-  width: 58%;
+  left: 17.5%;
+  width: 66%;
 }
 
 /* Publication title should be bold */
@@ -287,6 +299,7 @@ a.pres-abstract { color: #0891B2; }
 a.pres-program { color: #1D4ED8; }
 a.pres-code { color: #7C3AED; }
 a.pres-thesis { color: #7C3AED; }
+a.project-code { color: #7C3AED; }
 
 #ghbutton {
   display: none;

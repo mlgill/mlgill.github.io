@@ -7,6 +7,7 @@
 <a href="https://linkedin.com/in/{{ site.data.socials.linkedin_username }}">LinkedIn</a> |
 <a href="https://michellelynngill.com">Personal Website</a>
 </div>
+{% if include.selected_only == true %}<div id="cvnote">Concise CV with selected publications, patents, presentations, awards, and service. The full list is on my personal website.</div>{% endif %}
 
 ## Overview
 
@@ -49,7 +50,7 @@ __{{ exp.title }}__, {{ exp.institution }}
 {% bibliography --template cv_bib --group_by none --query @*[cv!=false] %}
 {% endif %}
 
-### Patents
+## Patents
 {% for year_group in site.data.patents %}
 {% assign year_entries = year_group.entries | where_exp: "i", "i.visible != false" %}
 {% if include.selected_only == true %}{% assign year_entries = year_entries | where_exp: "i", "i.selected == true" %}{% endif %}
@@ -60,6 +61,17 @@ __{{ patent.title }}__
 - {{ patent.details }}
 
 {% endfor %}
+{% endfor %}
+
+## Personal Projects
+{% assign projects = site.data.projects | where_exp: "i", "i.visible != false" %}
+{% if include.selected_only == true %}{% assign projects = projects | where_exp: "i", "i.selected == true" %}{% endif %}
+{% for project in projects %}
+`{{ project.year }}`
+__[{{ project.title }}]({{ project.url }})__
+- {{ project.description }}
+- <a href="{{ project.url }}" class="project-code">Code</a>
+
 {% endfor %}
 
 ## Presentations

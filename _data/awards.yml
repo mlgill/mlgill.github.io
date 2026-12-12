@@ -28,12 +28,12 @@
 
 - year: 2001
   visible: true
-  selected: true
+  selected: false
   items:
     - Outstanding Undergraduate Honors Research Thesis
 
 - year: 1997-2001
   visible: true
-  selected: true
+  selected: false
   items:
     - Kansas Board of Regents Full Tuition Merit Scholarship

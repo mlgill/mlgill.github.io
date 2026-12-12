@@ -22,6 +22,7 @@ const records = [
   ...flatRecords("education", readYaml("_data/education.yml"), (entry) => `${entry.year} ${entry.title} ${entry.institution}, ${entry.location}`),
   ...flatRecords("experience", readYaml("_data/experience.yml"), (entry) => `${entry.year} ${entry.title}, ${entry.institution}`),
   ...groupedRecords("patent", readYaml("_data/patents.yml"), (entry, group) => `${group.year} ${entry.title}`),
+  ...flatRecords("project", readYaml("_data/projects.yml"), (entry) => `${entry.year} ${entry.title}`),
   ...groupedRecords("presentation", readYaml("_data/presentations.yml"), (entry, group) => `${group.year} ${entry.title}`),
   ...flatRecords("award", readYaml("_data/awards.yml"), (entry) => `${entry.year} ${entry.items.join("; ")}`),
   ...flatRecords("service", readYaml("_data/service.yml"), (entry) => `${entry.year} ${entry.title}, ${entry.institution}`),

@@ -182,7 +182,6 @@ exclude:
   - _pages/dropdown.md
   - _pages/news.md
   - _pages/profiles.md
-  - _pages/projects.md
   - _pages/repositories.md
   - _pages/teaching.md
   - _books/
@@ -328,6 +327,11 @@ filtered_bibtex_keywords:
 # Maximum number of authors to be shown for each publication (more authors are visible on click)
 max_author_limit: # leave blank to always show all authors
 more_authors_animation_delay: 10 # more authors are revealed on click using animation; smaller delay means faster animation
+
+# CV publication lists shorten any entry with more than cv_author_limit authors to the first
+# cv_leading_authors, the site owner, and the last author, followed by the total count.
+cv_author_limit: 20
+cv_leading_authors: 3
 
 # Enables publication thumbnails. If disabled, none of the publications will display thumbnails, even if specified in the bib entry.
 enable_publication_thumbnails: false

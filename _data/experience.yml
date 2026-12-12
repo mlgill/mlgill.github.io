@@ -3,15 +3,17 @@
 # selected: true to include in abbreviated CV
 
 - title: Applied Research Manager
-  institution: NVIDIA, Virtual Cell and BioNeMo Teams
-  year: 2022-Present
+  institution: NVIDIA, BioNeMo Team
+  year: 2023-Present
   visible: true
   selected: true
   description:
-    - Lead benchmarking and evaluation of NVIDIA’s Nemotron reasoning models for chemistry and drug discovery
-    - Lead benchmarking efforts for virtual cell models, including internal and external collaborations
-    - Developed benchmarking framework and tooling for model assessment and reproducibility
-    - Collaboration with Chan Zuckerberg Initiative on cz-benchmarks for evaluating virtual cell models
+    - "Hired and manage a 14-person team with 12 direct reports: 8 applied researchers, 3 engineers, and 1 manager"
+    - Set the scientific strategy for improving Nemotron reasoning models in chemistry and lead the cross-functional effort that carries it out
+    - Lead development of Litmus Bench, a chemistry-reasoning dataset and benchmark released on Hugging Face for training and evaluating Nemotron reasoning models
+    - Managed the team that built and open-sourced [BioNeMo SynClaw](https://github.com/NVIDIA-BioNeMo/SynClaw), an agent harness and MCP server for benchmarking LLMs on retrosynthesis planning, with RDKit-validated routes and full tool-call traces; provided cheminformatics review, testing, and evaluation
+    - Led benchmarking efforts for virtual cell models, including internal and external collaborations (2023-2025)
+    - Technical lead and contributor for cz-benchmarks, an open-source benchmarking package for virtual cell models built with the Chan Zuckerberg Initiative (2023-2025)
 
 - title: Scientific Lead, BioNeMo
   institution: NVIDIA
@@ -21,6 +23,7 @@
   description:
     - R&D Manager and Scientific Lead for Clara Discovery, NVIDIA's platform for accelerating drug discovery
     - Developed BioNeMo for pre-training and fine-tuning large language models for cheminformatics and proteomics
+    - Managed the team that developed and trained the ProT-VAE protein design model (PNAS 2025)
 
 - title: Senior AI and Deep Learning Scientist
   institution: NVIDIA
@@ -46,16 +49,18 @@
   visible: true
   selected: true
   description:
+    - Technical lead and AI scientist on a collaboration with Dow to design novel polymer catalysts with generative deep learning models
     - Helped clients apply deep learning to research problems in pharmaceutical and materials science
 
 - title: Senior Data Scientist
   institution: Metis
   year: 2016-2017
-  visible: false
-  selected: false
+  visible: true
+  selected: true
   description:
-    - Co-instructed 12-week data science bootcamps
-    - Developed 12-week machine learning course for F100 company
+    - Co-taught a 12-week data science bootcamp for a cohort of about 25 students
+    - Developed and co-taught corporate machine learning training for multiple Fortune 500 clients globally, with 10 to 70 students per engagement
+    - Developed the full curriculum for Machine Learning 501, a 12-class course with exercises released through the Intel AI Academy
 
 - title: Scientist
   institution: National Cancer Institute, NIH

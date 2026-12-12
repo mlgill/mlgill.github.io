@@ -56,6 +56,10 @@
         {% assign author_array_limit = site.max_author_limit %}
       {% endif %}
 
+      {%- assign shorten_authors = false -%}
+      {%- if author_array_size > site.cv_author_limit -%}{%- assign shorten_authors = true -%}{%- endif -%}
+      {%- assign authors_shown = 0 -%}
+      {%- assign author_skipped = false -%}
       {%- for author in entry.author_array limit: author_array_limit -%}
         {% assign author_is_self = false %}
         {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
@@ -76,12 +80,20 @@
           {% endfor %}
         {%- endif -%}
 
+        {%- assign show_author = true -%}
+        {%- if shorten_authors and forloop.index > site.cv_leading_authors and author_is_self == false and forloop.last == false -%}
+          {%- assign show_author = false -%}
+          {%- assign author_skipped = true -%}
+        {%- endif -%}
+        {%- if show_author -%}
         {%- if forloop.length > 1 -%}
-          {% if forloop.first == false -%}
+          {% if authors_shown > 0 -%}
             {%- if forloop.length > 2 %}, {% elsif forloop.length == 2 %}  {% endif %}
           {%- endif %}
+          {%- if author_skipped %}…, {% assign author_skipped = false %}{% endif -%}
           {%- if forloop.last and author_array_limit == author_array_size %}and {% endif -%}
         {% endif %}
+        {%- assign authors_shown = authors_shown | plus: 1 -%}
         {%- if author_is_self -%}
           <em>
             {{- author.first }}
@@ -98,7 +110,9 @@
             {{ author_last_html -}}
           {% endif %}
         {%- endif -%}
+        {%- endif -%}
       {% endfor %}
+      {%- if shorten_authors %} ({{ author_array_size }} authors){% endif -%}
       {%- assign more_authors = author_array_size | minus: author_array_limit -%}
 
       {%- assign more_authors_hide = more_authors | append: ' more author' -%}
