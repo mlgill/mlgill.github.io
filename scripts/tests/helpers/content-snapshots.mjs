@@ -15,7 +15,11 @@ const cvRoutes = [
 ];
 
 export function normalizeHtml(html) {
-  return html.replace(/\s+/g, " ").replace(/> </g, "><").replace(/<\/li>/g, "</li>\n").trim();
+  return html
+    .replace(/\s+/g, " ")
+    .replace(/> </g, "><")
+    .replace(/<\/li>/g, "</li>\n")
+    .trim();
 }
 
 // One line per outermost block element, in document order, so diffs are line-based.
