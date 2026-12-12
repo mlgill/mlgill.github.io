@@ -6,6 +6,11 @@ item of the bibliography tag in _includes/cv-content.liquid.
 {%- endcomment -%}
 <div class="publication-entry">
   <span class="authors">
+    {%- assign author_count = entry.author_array | size -%}
+    {%- assign shorten_authors = false -%}
+    {%- if author_count > site.cv_author_limit -%}{%- assign shorten_authors = true -%}{%- endif -%}
+    {%- assign authors_shown = 0 -%}
+    {%- assign author_skipped = false -%}
     {%- for author in entry.author_array -%}
       {%- assign author_is_self = false -%}
       {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
@@ -15,10 +20,20 @@ item of the bibliography tag in _includes/cv-content.liquid.
       {%- capture author_name -%}
         {{- author.first }} {% if author.prefix != blank %}{{ author.prefix }} {% endif %}{{ author.last -}}
       {%- endcapture -%}
-      {%- if forloop.first == false -%}, {% endif -%}
-      {%- if forloop.last and forloop.length > 1 -%}and {% endif -%}
-      {%- if author_is_self -%}<u>{{ author_name }}</u>{%- else -%}{{ author_name }}{%- endif -%}
+      {%- assign show_author = true -%}
+      {%- if shorten_authors and forloop.index > site.cv_leading_authors and author_is_self == false and forloop.last == false -%}
+        {%- assign show_author = false -%}
+        {%- assign author_skipped = true -%}
+      {%- endif -%}
+      {%- if show_author -%}
+        {%- if authors_shown > 0 -%}, {% endif -%}
+        {%- if author_skipped -%}…, {% assign author_skipped = false %}{%- endif -%}
+        {%- if forloop.last and forloop.length > 1 -%}and {% endif -%}
+        {%- if author_is_self -%}<u>{{ author_name }}</u>{%- else -%}{{ author_name }}{%- endif -%}
+        {%- assign authors_shown = authors_shown | plus: 1 -%}
+      {%- endif -%}
     {%- endfor -%}
+    {%- if shorten_authors %} ({{ author_count }} authors){% endif -%}
   </span>
   {% if entry.doi %}
     <span class="title"><a href="https://doi.org/{{ entry.doi }}" target="_blank">"{{ entry.title }}"</a></span>

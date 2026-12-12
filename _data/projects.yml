@@ -1,0 +1,24 @@
+# Personal open-source projects
+# visible: false to hide entry everywhere (archived)
+# selected: true to include in abbreviated CV
+
+- title: ReadCube MCP
+  year: 2026
+  url: https://github.com/mlgill/readcube-mcp
+  description: "Unofficial MCP server for Papers by ReadCube: search, read, organize, and export a reference library from Claude Code, Codex, or Gemini CLI"
+  visible: true
+  selected: true
+
+- title: Literature Scout
+  year: 2026
+  url: https://github.com/mlgill/literature-scout
+  description: Agent skills that find, screen, and summarize new research papers, with a durable record of what was reviewed
+  visible: true
+  selected: true
+
+- title: Lab Meeting
+  year: 2026
+  url: https://github.com/mlgill/lab-meeting
+  description: Code review personas and a bounded, recurring review-and-repair cycle for Claude Code, Codex, and Gemini CLI
+  visible: true
+  selected: true

@@ -1,0 +1,51 @@
+# Open projects from the team I manage at NVIDIA; shown on the projects page only (not on the CVs)
+# visible: false to hide entry
+
+- title: Litmus Bench
+  year: 2026
+  url: https://huggingface.co/datasets/nvidia/Nemotron-RL-litmus-bench-v0.2
+  link_label: HUGGING FACE
+  description: Chemistry-reasoning dataset and benchmark for training and evaluating reasoning models
+  visible: true
+
+- title: BioNeMo SynClaw
+  year: 2026
+  url: https://github.com/NVIDIA-BioNeMo/SynClaw
+  link_label: CODE
+  description: Agent harness and MCP server for benchmarking LLMs on retrosynthesis planning, with RDKit-validated routes and full tool-call traces
+  visible: true
+
+- title: OpenADMET CYP Inhibition Blind Challenge
+  year: 2026
+  url: https://openadmet.ghost.io/heme-is-where-the-hit-is-what-our-blind-challenge-revealed-about-cyp-prediction/
+  link_label: RESULTS
+  description: "Team NV-deCYPher ranked 3rd of 103 entries in direct inhibition (Tier 2) and 3rd of 62 in time-dependent inhibition (Tier 1), and received an ML Innovation Award"
+  visible: true
+
+- title: KERMT
+  year: 2025
+  url: https://github.com/NVIDIA-BioNeMo/KERMT
+  link_label: CODE
+  description: Pretrained graph neural network for predicting ADMET and other properties of small molecules, developed with Merck
+  visible: true
+
+- title: nvSubquadratic
+  year: 2026
+  url: https://github.com/NVIDIA-BioNeMo/nvSubquadratic
+  link_label: CODE
+  description: PyTorch library of subquadratic alternatives to attention for long-context and multi-dimensional data, with optimized CUDA kernels
+  visible: true
+
+- title: nvMolKit
+  year: 2025
+  url: https://github.com/NVIDIA-BioNeMo/nvMolKit
+  link_label: CODE
+  description: GPU-accelerated library for molecular similarity, conformer generation, and geometry relaxation
+  visible: true
+
+- title: cuik-molmaker
+  year: 2025
+  url: https://github.com/NVIDIA-BioNeMo/cuik-molmaker
+  link_label: CODE
+  description: Fast molecular featurization for graph neural networks
+  visible: true

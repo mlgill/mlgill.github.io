@@ -81,7 +81,7 @@ function getFooterTemplate(cvTitle, fixedDate) {
 
   return `
     <div style="font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 9px;
-                color: #666; width: 100%; padding: 0 0.5in;
+                color: #666; width: 100%; padding: 0 0.35in;
                 display: flex; justify-content: space-between;">
       <span>Michelle Lynn Gill &middot; ${cvTitle}</span>
       <span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span>
@@ -117,10 +117,10 @@ async function generatePDF(browser, htmlPath, outputPath, cvTitle, preparedDate)
     printBackground: true,
     scale: 1.0,
     margin: {
-      top: "0.5in",
-      right: "0.5in",
-      bottom: "0.75in",
-      left: "0.5in",
+      top: "0.4in",
+      right: "0.35in",
+      bottom: "0.6in",
+      left: "0.35in",
     },
     displayHeaderFooter: true,
     headerTemplate: "<div></div>",

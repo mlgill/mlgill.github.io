@@ -2,11 +2,11 @@
 # visible: false to hide entry everywhere (archived)
 # selected: true to include in abbreviated CV
 
-- title: "NVIDIA LitmusBench v0.2: Chemistry Reasoning Dataset"
+- title: "NVIDIA Litmus Bench v0.2: Chemistry Reasoning Dataset"
   venue: "NVIDIA Newsroom"
   type: "Release Announcement"
   year: 2026
-  description: "I lead development of LitmusBench at NVIDIA. Released as part of Nemotron for Science, v0.2 includes nearly 50,000 questions for training and evaluating language models on chemistry reasoning."
+  description: "I lead development of Litmus Bench at NVIDIA. Released as part of Nemotron for Science, v0.2 includes nearly 50,000 questions for training and evaluating language models on chemistry reasoning."
   visible: true
   selected: true
   links:
@@ -23,6 +23,27 @@
   links:
     x: https://x.com/NVIDIAHealth/status/2071968289425625153
     huggingface: https://huggingface.co/datasets/nvidia/Nemotron-RL-litmus-bench-v0.1
+
+- title: "Using Data from Inductive’s ADMET Consortium to Evaluate KERMT"
+  venue: "Inductive Bio"
+  type: "Blog Post"
+  year: 2026
+  description: "Independent evaluation of KERMT on Inductive Bio’s ADMET consortium data, done with my team at NVIDIA"
+  visible: true
+  selected: true
+  links:
+    article: https://www.inductive.bio/news/using-data-from-inductives-admet-consortium-to-evaluate-kermt
+
+- title: "Merck and Nvidia Team Up on New Drug Discovery Model"
+  venue: "Healthcare Brew"
+  type: "Article"
+  year: 2025
+  description: "Coverage of KERMT, an open-source model for predicting ADMET properties of small molecules, developed by Merck with my team at NVIDIA"
+  visible: true
+  selected: true
+  links:
+    article: https://www.healthcare-brew.com/stories/2025/12/11/merck-nvidia-new-drug-discovery-model
+    code: https://github.com/NVIDIA-BioNeMo/KERMT
 
 - title: "Michelle Gill: AI-Assisted Drug Discovery, NVIDIA, Biofoundation Models, Creating Applied Research Teams"
   venue: "Learning from Machine Learning"
