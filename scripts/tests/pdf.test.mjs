@@ -5,15 +5,7 @@ import assert from "node:assert/strict";
 
 import { PNG } from "pngjs";
 
-import {
-  actualRoot,
-  baselineRoot,
-  diffRoot,
-  listPageImages,
-  pdfConfigurations,
-  renderPdf,
-  visualPdfDate,
-} from "./helpers/pdf.mjs";
+import { actualRoot, baselineRoot, diffRoot, listPageImages, pdfConfigurations, renderPdf, visualPdfDate } from "./helpers/pdf.mjs";
 import { expectedPreparedText, inspectPdf, parsePreparedDate, validatePdfStructure } from "./helpers/pdf-structure.mjs";
 import { expectedRoleText } from "./helpers/site.mjs";
 import { compareScreenshotPixels } from "./helpers/visual-comparison.mjs";
