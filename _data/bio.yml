@@ -11,7 +11,7 @@ role:
 bio: |
   I am an Applied Research Manager on NVIDIA’s BioNeMo team, leading a 14-person drug-discovery research organization and directing a cross-functional effort to advance NVIDIA’s Nemotron reasoning models in chemistry. My team also builds small-molecule ADMET models, chemistry-reasoning benchmarks and teacher models, and agentic retrosynthesis tools, partnering with Merck and the Chan Zuckerberg Initiative on open-source releases.
 
-  Previously, I led AI and drug-discovery research at NVIDIA and BenevolentAI, taught machine learning at Metis, developed parallelized NMR reconstruction methods at the National Cancer Institute (NIH), and completed a postdoctoral fellowship in [Arthur Palmer’s](https://www.biochem.cumc.columbia.edu/research-labs/palmer-lab) group at Columbia University studying enzyme dynamics by NMR spin relaxation.
+  Previously at NVIDIA, I served as Scientific Lead for Clara Discovery and BioNeMo; before that, I built deep learning models for drug discovery at BenevolentAI, taught machine learning at Metis, developed parallelized NMR reconstruction methods at the National Cancer Institute (NIH), and completed a postdoctoral fellowship in [Arthur Palmer’s](https://www.biochem.cumc.columbia.edu/research-labs/palmer-lab) group at Columbia University studying enzyme dynamics by NMR spin relaxation.
 
 specialized_in: "Deep learning, computational biology, drug discovery, benchmarking, LLM evaluation"
 research_interests: "Virtual cell models, proteomics, NMR spectroscopy, enzyme dynamics"
