@@ -7,7 +7,7 @@ nav: true
 nav_order: 8
 ---
 
-## Team projects at NVIDIA
+## team projects at NVIDIA
 
 {% for project in site.data.team_projects %}{% if project.visible != false %}
 **[{{ project.title }}]({{ project.url }})**, {{ project.year }}
@@ -16,7 +16,7 @@ nav_order: 8
 
 {% endif %}{% endfor %}
 
-## Personal projects
+## personal projects
 
 {% for project in site.data.projects %}{% if project.visible != false %}
 **[{{ project.title }}]({{ project.url }})**, {{ project.year }}
