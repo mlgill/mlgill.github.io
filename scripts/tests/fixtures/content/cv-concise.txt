@@ -1,8 +1,40 @@
-Michelle Lynn Gill, PhD
+Michelle Lynn Gill, Ph.D.
 Applied Research Manager, NVIDIA BioNeMo Team
 Overview
-I am an Applied Research Manager on NVIDIA’s BioNeMo team, where I lead applied research in drug discovery and a cross-functional effort to improve NVIDIA’s Nemotron reasoning models in chemistry. My team develops domain models for drug discovery, such as ADMET property prediction; evaluations, training data, and teacher models for chemistry reasoning; and agentic drug-discovery tools.
-Previously, as a postdoctoral fellow in Arthur Palmer’s group at Columbia University, I developed and applied nuclear magnetic resonance (NMR) spin relaxation experiments to study how enzyme dynamics shape biological function.
+I am an Applied Research Manager on NVIDIA’s BioNeMo team, leading a 14-person drug-discovery research organization and directing a cross-functional effort to advance NVIDIA’s Nemotron reasoning models in chemistry. My team also builds small-molecule ADMET models, chemistry-reasoning benchmarks and teacher models, and agentic retrosynthesis tools, partnering with Merck and the Chan Zuckerberg Initiative on open-source releases.
+Previously, I led AI and drug-discovery research at NVIDIA and BenevolentAI, taught machine learning at Metis, developed parallelized NMR reconstruction methods at the National Cancer Institute (NIH), and completed a postdoctoral fellowship in Arthur Palmer’s group at Columbia University studying enzyme dynamics by NMR spin relaxation.
+Experience
+2023-Present Applied Research Manager, NVIDIA, BioNeMo Team
+Built and lead a 14-person applied research organization (12 direct reports: 8 applied researchers, 3 engineers, and 1 manager)
+Set scientific strategy and lead the cross-functional effort improving NVIDIA’s Nemotron reasoning models in chemistry
+Lead development of Litmus Bench, a chemistry-reasoning dataset and benchmark released on Hugging Face for training and evaluating Nemotron reasoning models
+Directed the team that built and open-sourced BioNeMo SynClaw, an agent harness and MCP server for benchmarking LLMs on retrosynthesis planning with RDKit-validated routes and full tool-call traces; led cheminformatics review and evaluation
+Led the NVIDIA team in the Merck collaboration that developed and open-sourced KERMT, an ADMET property-prediction model pretrained on more than 11 million molecules and deployed in Merck’s small-molecule lead optimization
+Team placed 3rd of 103 (direct inhibition) and 3rd of 62 (time-dependent inhibition) in the 2026 OpenADMET CYP Inhibition Blind Challenge and won an ML Innovation Award
+Led virtual cell model benchmarking and served as technical lead and contributor for cz-benchmarks, an open-source benchmarking package built with the Chan Zuckerberg Initiative (2023-2025)
+2019-2023 Scientific Lead, BioNeMo, NVIDIA
+R&D Manager and Scientific Lead for Clara Discovery, NVIDIA’s platform for accelerating drug discovery
+Built BioNeMo for pre-training and fine-tuning large language models in cheminformatics and proteomics
+Managed the team that developed and trained the ProT-VAE protein design model (PNAS 2025)
+2019-2023 Senior AI and Deep Learning Scientist, NVIDIA
+Built deep learning models for peptide-spectrum matching in proteomics
+Led a team applying graph convolutional neural networks to predict molecular properties
+2018-2019 Senior Data Scientist and Machine Learning Engineer, BenevolentAI
+Applied matrix factorization and graph convolutional neural networks to study drug mechanisms in knowledge graphs
+Predicted ligand binding poses and affinities using 3D convolutional neural networks
+2017-2018 Senior Deep Learning Consultant, NVIDIA
+Technical lead and AI scientist on a collaboration with Dow to design novel polymer catalysts with generative deep learning models
+Advised pharmaceutical and materials science clients on applying deep learning to R&D problems
+2016-2017 Senior Data Scientist, Metis
+Co-taught a 12-week data science bootcamp for a cohort of about 25 students
+Designed and co-taught corporate machine learning training for Fortune 500 clients globally (10 to 70 students per engagement)
+Authored the full curriculum for Machine Learning 501, a 12-class course with exercises released through the Intel AI Academy
+2014-2016 Scientist, National Cancer Institute, NIH
+Developed parallelized compressed sensing methods for reconstructing NMR data
+2008-2014 Postdoctoral Research Fellow, Columbia University, Department of Biochemistry and Molecular Biophysics
+Demonstrated conformational selection in the DNA repair enzyme AlkB
+Developed multiple-quantum NMR spin relaxation experiments
+Advisor: Professor Arthur G. Palmer, III
 Education
 2003-2006 Ph.D., Molecular Biophysics & Biochemistry Yale University, New Haven, CT
 Thesis: Development of 205Tl NMR methods for the direct study of monovalent metal ions and ligands in nucleic acids
@@ -10,38 +42,6 @@ Advisors: J. Patrick Loria and Scott Strobel
 2001-2003 M.Phil., Molecular Biophysics & Biochemistry Yale University, New Haven, CT
 1997-2001 B.S., Biochemistry University of Kansas, Lawrence, KS
 Highest Distinction and Honors (Summa Cum Laude)
-Experience
-2023-Present Applied Research Manager, NVIDIA, BioNeMo Team
-Hired and manage a 14-person team with 12 direct reports: 8 applied researchers, 3 engineers, and 1 manager
-Set the scientific strategy for improving Nemotron reasoning models in chemistry and lead the cross-functional effort that carries it out
-Lead development of Litmus Bench, a chemistry-reasoning dataset and benchmark released on Hugging Face for training and evaluating Nemotron reasoning models
-Managed the team that built and open-sourced BioNeMo SynClaw, an agent harness and MCP server for benchmarking LLMs on retrosynthesis planning, with RDKit-validated routes and full tool-call traces; provided cheminformatics review, testing, and evaluation
-Managed the team that developed and open-sourced KERMT with Merck, an ADMET property-prediction model pretrained on more than 11 million molecules and used in Merck’s small-molecule lead optimization
-Team placed 3rd of 103 (direct inhibition) and 3rd of 62 (time-dependent inhibition) in the 2026 OpenADMET CYP Inhibition Blind Challenge and won an ML Innovation Award
-Led virtual cell model benchmarking and was technical lead and contributor for cz-benchmarks, an open-source benchmarking package built with the Chan Zuckerberg Initiative (2023-2025)
-2019-2023 Scientific Lead, BioNeMo, NVIDIA
-R&D Manager and Scientific Lead for Clara Discovery, NVIDIA’s platform for accelerating drug discovery
-Developed BioNeMo for pre-training and fine-tuning large language models for cheminformatics and proteomics
-Managed the team that developed and trained the ProT-VAE protein design model (PNAS 2025)
-2019-2023 Senior AI and Deep Learning Scientist, NVIDIA
-Developed deep learning models for peptide-spectrum matching in proteomics
-Led a team applying graph convolutional neural networks to predict molecular properties
-2018-2019 Senior Data Scientist and Machine Learning Engineer, BenevolentAI
-Applied matrix factorization and graph convolutional neural networks to study drug mechanisms in knowledge graphs
-Applied 3D convolutional neural networks to predict ligand binding poses and affinities
-2017-2018 Senior Deep Learning Consultant, NVIDIA
-Technical lead and AI scientist on a collaboration with Dow to design novel polymer catalysts with generative deep learning models
-Helped clients apply deep learning to research problems in pharmaceutical and materials science
-2016-2017 Senior Data Scientist, Metis
-Co-taught a 12-week data science bootcamp for a cohort of about 25 students
-Developed and co-taught corporate machine learning training for multiple Fortune 500 clients globally, with 10 to 70 students per engagement
-Developed the full curriculum for Machine Learning 501, a 12-class course with exercises released through the Intel AI Academy
-2014-2016 Scientist, National Cancer Institute, NIH
-Developed parallelized compressed sensing methods for reconstructing NMR data
-2008-2014 Postdoctoral Research Fellow, Columbia University, Department of Biochemistry and Molecular Biophysics
-Demonstrated conformational selection in the DNA repair enzyme AlkB
-Developed multiple-quantum NMR spin relaxation experiments
-Advisor: Professor Arthur G. Palmer, III
 Publications
 S. Dicks, L. Heumos, L. May, S. Jimenez, P. Angerer, I. Gold, I. Virshup, F. Fischer, M. Gill, M. Boerries, C. J. Nolet, T. J. Chen, and F. J. Theis "GPU-accelerated single-cell analysis at scale with rapids-singlecell" arXiv (2026).
 E. Sevgen, J. Moller, A. Lange, J. Parker, S. Quigley, J. Mayer, P. Srivastava, S. Gayatri, D. Hosfield, M. Korshunova, M. Livne, M. Gill, R. Ranganathan, A.B. Costa, and A.L. Ferguson "ProT-VAE: Protein transformer variational autoencoder for functional protein design" Proceedings of the National Academy of Sciences (2025).
@@ -52,11 +52,11 @@ M.L. Gill, A. Hsu, and A.G. Palmer "Detection of chemical exchange in methyl gro
 M.L. Gill, R.A. Byrd, and A.G. Palmer "Dynamics of GCN4 facilitate DNA interaction: a model-free analysis of an intrinsically disordered region" Physical Chemistry and Chemical Physics (2016).
 S. Sun, M.L. Gill, Y. Li, M. Huang, and R.A. Byrd "Efficient and generalized processing of multidimensional NUS NMR data: the NESTA algorithm and comparison of regularization terms" Journal of Biomolecular NMR (2015).
 B. Ergel, M.L. Gill, L. Brown, B. Yu, A.G. Palmer, and J.F. Hunt "Protein dynamics control the progression and efficiency of the catalytic reaction cycle of AlkB" Journal of Biological Chemistry (2014).
-M.L. Gill, and A.G. Palmer "Multiplet-filtered and gradient-selected zero-quantum TROSY experiments for 13C1H3 methyl groups in proteins" Journal of Biomolecular NMR (2011).
+M.L. Gill and A.G. Palmer "Multiplet-filtered and gradient-selected zero-quantum TROSY experiments for 13C1H3 methyl groups in proteins" Journal of Biomolecular NMR (2011).
 Patents
 2026 Retrosynthesis Planning Harness
 Corneil, D., Veccham Krishna Prasad, S., Gill, M.L.
-US Patent Application No. 64/165,679; Filing Date: 2026/09/30
+US Provisional Patent Application No. 64/165,679; Filing Date: 2026/09/30
 2026 Machine Learning for Domain Specific Models
 Gill, M.L., Paliwal, S., Corneil, D., Veccham Krishna Prasad, S.P., Novikov, M., Viessmann, O., Bakhturina, E., Gitman, D., Tramel, E.
 US Provisional Patent Application No. 64/081,016; Filing Date: 2026/06/02
@@ -90,7 +90,7 @@ Slides · Program
 Michelle Gill and Avantika Lal
 Invited Keynote, October 26-27, 2020, Virtual
 Slides · Abstract · Program
-2018 Artificial intelligence as a catalyst for scientific discovery, JupyterCon
+2018 Artificial Intelligence as a Catalyst for Scientific Discovery, JupyterCon
 Invited Keynote, 2018, New York, NY
 Slides · Video · Abstract
 Awards

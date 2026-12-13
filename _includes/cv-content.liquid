@@ -1,4 +1,4 @@
-# <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}, PhD
+# <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}, Ph.D.
 {% include role-title.liquid %}
 
 {% if site.data.socials.email %}<div id="email"><a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a></div>{% endif %}
@@ -13,10 +13,25 @@
 
 {{ site.data.bio.bio }}
 
+## Experience
+{% assign experience = site.data.experience | where_exp: "i", "i.visible != false" %}
+{% if include.selected_only == true %}{% assign experience = experience | where_exp: "i", "i.selected == true" %}{% endif %}
+{% for exp in experience %}
+`{{ exp.year }}`
+__{{ exp.title }}__, {{ exp.institution }}
+{% if exp.description %}
+<ul class="cv-bullets">
+{% for desc in exp.description %}<li>{{ desc | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+{% endfor %}</ul>
+{% endif %}
+
+{% endfor %}
+
 ## Education
 {% assign education = site.data.education | where_exp: "i", "i.visible != false" %}
 {% if include.selected_only == true %}{% assign education = education | where_exp: "i", "i.selected == true" %}{% endif %}
 {% for edu in education %}
+<div class="cv-entry" markdown="1">
 `{{ edu.year }}`
 __{{ edu.title }}__
 <br>{{ edu.institution }}, {{ edu.location }}
@@ -25,20 +40,7 @@ __{{ edu.title }}__
 - {{ desc }}
 {% endfor %}
 {% endif %}
-
-{% endfor %}
-
-## Experience
-{% assign experience = site.data.experience | where_exp: "i", "i.visible != false" %}
-{% if include.selected_only == true %}{% assign experience = experience | where_exp: "i", "i.selected == true" %}{% endif %}
-{% for exp in experience %}
-`{{ exp.year }}`
-__{{ exp.title }}__, {{ exp.institution }}
-{% if exp.description %}
-{% for desc in exp.description %}
-- {{ desc }}
-{% endfor %}
-{% endif %}
+</div>
 
 {% endfor %}
 
@@ -55,10 +57,12 @@ __{{ exp.title }}__, {{ exp.institution }}
 {% assign year_entries = year_group.entries | where_exp: "i", "i.visible != false" %}
 {% if include.selected_only == true %}{% assign year_entries = year_entries | where_exp: "i", "i.selected == true" %}{% endif %}
 {% for patent in year_entries %}
+<div class="cv-entry" markdown="1">
 `{{ year_group.year }}`
 __{{ patent.title }}__
 - {{ patent.authors }}
 - {{ patent.details }}
+</div>
 
 {% endfor %}
 {% endfor %}
@@ -67,10 +71,12 @@ __{{ patent.title }}__
 {% assign projects = site.data.projects | where_exp: "i", "i.visible != false" %}
 {% if include.selected_only == true %}{% assign projects = projects | where_exp: "i", "i.selected == true" %}{% endif %}
 {% for project in projects %}
+<div class="cv-entry" markdown="1">
 `{{ project.year }}`
 __[{{ project.title }}]({{ project.url }})__
 - {{ project.description }}
 - <a href="{{ project.url }}" class="project-code">Code</a>
+</div>
 
 {% endfor %}
 
@@ -79,11 +85,14 @@ __[{{ project.title }}]({{ project.url }})__
 {% assign year_entries = year_group.entries | where_exp: "i", "i.visible != false" %}
 {% if include.selected_only == true %}{% assign year_entries = year_entries | where_exp: "i", "i.selected == true" %}{% endif %}
 {% for pres in year_entries %}
+<div class="cv-entry" markdown="1">
 `{{ year_group.year }}`
 __{{ pres.title }}__{% if pres.venue %}, *{{ pres.venue }}*{% endif %}
 {% if pres.authors and pres.authors != "" %}- {{ pres.authors }}
 {% endif %}{% if pres.type and pres.type != "" %}- {{ pres.type }}{% if pres.date %}, {{ pres.date }}{% endif %}{% if pres.location %}, {{ pres.location }}{% endif %}
 {% endif %}{% include presentation-links.liquid links=pres.links class_prefix="pres-" label_case="capitalize" separator=" · " prefix="- " %}
+</div>
+
 {% endfor %}
 {% endfor %}
 
@@ -100,6 +109,7 @@ __{{ pres.title }}__{% if pres.venue %}, *{{ pres.venue }}*{% endif %}
 {% assign service = site.data.service | where_exp: "i", "i.visible != false" %}
 {% if include.selected_only == true %}{% assign service = service | where_exp: "i", "i.selected == true" %}{% endif %}
 {% for svc in service %}
+<div class="cv-entry" markdown="1">
 `{{ svc.year }}`
 __{{ svc.title }}__, {{ svc.institution }}{% if svc.location %}, {{ svc.location }}{% endif %}
 {% if svc.description %}
@@ -107,5 +117,6 @@ __{{ svc.title }}__, {{ svc.institution }}{% if svc.location %}, {{ svc.location
 - {{ desc }}
 {% endfor %}
 {% endif %}
+</div>
 
 {% endfor %}

@@ -75,6 +75,15 @@ table {
 }
 
 /* CV Styles - davewhipp theme */
+@page {
+  size: letter;
+  margin: 0.55in 0.35in 0.5in 0.35in;
+}
+
+@page :first {
+  margin-top: 0.35in;
+}
+
 body {
   font: normal normal 400;
   font-size: 12pt;
@@ -96,8 +105,17 @@ p:has(+ ul), h2, h3 {
   page-break-after: avoid;
 }
 
-p:has(+ ul) {
+p:has(+ ul), li, .cv-entry, ol.bibliography li {
   break-inside: avoid-page;
+  page-break-inside: avoid;
+}
+
+.cv-entry {
+  width: 100%;
+}
+
+.cv-entry:not(:has(ul)) + .cv-entry {
+  margin-top: 0.5em;
 }
 
 code {
@@ -117,14 +135,28 @@ p code {
 }
 
 p + p {
-  margin-top: 0.5em;
+  margin-top: 0.42em;
 }
 
 ul {
   position: relative;
   left: 17.5%;
   width: 76%;
-  margin-bottom: 0.6em;
+  margin-bottom: 0.38em;
+}
+
+ul.cv-bullets {
+  list-style: disc;
+  padding-left: 1.0em;
+  box-sizing: border-box;
+}
+
+ul.cv-bullets li::marker {
+  color: #888;
+}
+
+ul.cv-bullets li + li {
+  margin-top: 0.12em;
 }
 
 li p {
@@ -170,7 +202,7 @@ h1 + p {
 h2 {
   font-size: 1.1em;
   color: #880000;
-  margin-top: 1em;
+  margin-top: 0.78em;
   position: relative;
   top: 1.2em;
   text-align: right;
@@ -195,8 +227,19 @@ a {
   text-decoration: none;
 }
 
+p a:not([class]),
+ul li a:not([class]) {
+  text-decoration: underline;
+  text-decoration-color: rgba(136, 0, 0, 0.45);
+  text-underline-offset: 2px;
+}
+
+.cv-entry > p strong a {
+  text-decoration: none;
+}
+
 a:hover {
-  color: #39f;
+  color: #880000;
 }
 
 #cvnote {

@@ -22,18 +22,18 @@
   description: "Team NV-deCYPher ranked 3rd of 103 entries in direct inhibition (Tier 2) and 3rd of 62 in time-dependent inhibition (Tier 1), and received an ML Innovation Award"
   visible: true
 
-- title: KERMT
-  year: 2025
-  url: https://github.com/NVIDIA-BioNeMo/KERMT
-  link_label: CODE
-  description: Pretrained graph neural network for predicting ADMET and other properties of small molecules, developed with Merck
-  visible: true
-
 - title: nvSubquadratic
   year: 2026
   url: https://github.com/NVIDIA-BioNeMo/nvSubquadratic
   link_label: CODE
   description: PyTorch library of subquadratic alternatives to attention for long-context and multi-dimensional data, with optimized CUDA kernels
+  visible: true
+
+- title: KERMT
+  year: 2025
+  url: https://github.com/NVIDIA-BioNeMo/KERMT
+  link_label: CODE
+  description: Pretrained graph neural network for predicting ADMET and other properties of small molecules, developed with Merck
   visible: true
 
 - title: nvMolKit

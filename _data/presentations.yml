@@ -56,7 +56,7 @@
       links: {}
 
     - title: "Accelerating Drug Discovery with Clara Discovery and MegaMolBART"
-      venue: "4th RSC-BMCS / RSC-CICAG Artificial Intelligence in Chemistry"
+      venue: "4th RSC-BMCS / RSC-CICAG Artificial Intelligence in Chemistry Conference"
       type: "Invited Talk"
       date: "September 27, 2021"
       location: "Virtual"
@@ -83,7 +83,7 @@
 
 - year: 2019
   entries:
-    - title: "Artificial intelligence driven drug discovery"
+    - title: "Artificial Intelligence-Driven Drug Discovery"
       venue: "NYC R Conference"
       type: "Invited Presentation"
       date: "May 10, 2019"
@@ -94,18 +94,18 @@
       links:
         slides: /assets/pdf/presentations/2019_GillMichelle_NYC_R_Keynote.pdf
 
-    - title: "Panel: Careers in data science"
+    - title: "Panel: Careers in Data Science"
       venue: "Tri-Institutional Career Symposium"
       type: "Panel"
       date: "April 9, 2019"
-      location: "Memorial Sloan Kettering Cancer Center, The Rockefeller University and Weill Cornell Medicine, New York, NY"
+      location: "Memorial Sloan Kettering Cancer Center, The Rockefeller University, and Weill Cornell Medicine, New York, NY"
       authors: ""
       visible: true
       selected: false
       links:
         program: /assets/pdf/press/GillMichelle_TriICareerSymposiumFlyer_2019.pdf
 
-    - title: "Machine learning for target identification and lead optimization in drug discovery"
+    - title: "Machine Learning for Target Identification and Lead Optimization in Drug Discovery"
       venue: "New York Area Group for Informatics and Modeling"
       type: "Invited Presentation"
       date: "February 26, 2019"
@@ -118,7 +118,7 @@
 
 - year: 2018
   entries:
-    - title: "Accelerating the journey from data to medicine"
+    - title: "Accelerating the Journey from Data to Medicine"
       venue: "NeurIPS"
       type: "Expo Talk"
       date: "2018"
@@ -129,7 +129,7 @@
       links:
         abstract: https://nips.cc/Expo/Conferences/2018/Schedule?talk_id=20
 
-    - title: "Artificial intelligence as a catalyst for scientific discovery"
+    - title: "Artificial Intelligence as a Catalyst for Scientific Discovery"
       venue: "JupyterCon"
       type: "Invited Keynote"
       date: "2018"
@@ -142,7 +142,7 @@
         slides: /assets/pdf/presentations/2018_GillMichelle_JupyterCon_Keynote.pdf
         video: https://www.oreilly.com/library/view/jupytercon-new-york/9781492025818/video322559.html
 
-    - title: "From structural biology to AI: a holistic approach to studying molecular machines"
+    - title: "From Structural Biology to AI: A Holistic Approach to Studying Molecular Machines"
       venue: "Brookhaven National Laboratory"
       type: "Invited Presentation"
       date: "2018"
@@ -155,7 +155,7 @@
 
 - year: 2017
   entries:
-    - title: "Efficient image search and identification: the making of Wine-O.AI"
+    - title: "Efficient Image Search and Identification: The Making of Wine-O.AI"
       venue: "SciPy Conference"
       type: "Selected Presentation"
       date: "2017"
