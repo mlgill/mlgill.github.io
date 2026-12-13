@@ -55,7 +55,7 @@ Used Puppeteer with bundled Chromium to generate PDFs from dedicated print pages
 Steps to run before deploying the blog:
 
 1. Run `bash scripts/site.sh test`.
-2. Push the reviewed commit to `master`; Netlify runs
+2. Merge the reviewed PR into `main`; Netlify runs
    `bash scripts/site.sh netlify`.
 
 For local development:
