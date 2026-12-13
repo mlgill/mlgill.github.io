@@ -102,33 +102,37 @@ async function generatePDF(browser, htmlPath, outputPath, cvTitle, preparedDate)
 
   const page = await browser.newPage();
 
-  // Set viewport for consistent rendering
-  await page.setViewport({ width: 1200, height: 800 });
+  try {
+    // Set viewport for consistent rendering
+    await page.setViewport({ width: 1200, height: 800 });
 
-  await page.goto(`file://${htmlPath}`, { waitUntil: "networkidle0", timeout: 60000 });
-  await page.evaluate(() => document.fonts.ready);
+    await page.goto(`file://${htmlPath}`, { waitUntil: "load", timeout: 60000 });
+    await page.evaluate(() => document.fonts.ready);
 
-  // Emulate print media for proper print styles
-  await page.emulateMediaType("print");
+    // Emulate print media for proper print styles
+    await page.emulateMediaType("print");
 
-  await page.pdf({
-    path: outputPath,
-    format: "Letter",
-    preferCSSPageSize: true,
-    printBackground: true,
-    scale: 1.0,
-    margin: {
-      top: "0.55in",
-      right: "0.35in",
-      bottom: "0.5in",
-      left: "0.35in",
-    },
-    displayHeaderFooter: true,
-    headerTemplate: "<div></div>",
-    footerTemplate: getFooterTemplate(cvTitle, preparedDate),
-  });
+    await page.pdf({
+      path: outputPath,
+      format: "Letter",
+      preferCSSPageSize: true,
+      printBackground: true,
+      scale: 1.0,
+      margin: {
+        top: "0.55in",
+        right: "0.35in",
+        bottom: "0.5in",
+        left: "0.35in",
+      },
+      displayHeaderFooter: true,
+      headerTemplate: "<div></div>",
+      footerTemplate: getFooterTemplate(cvTitle, preparedDate),
+    });
 
-  console.log(`PDF saved to: ${outputPath}`);
+    console.log(`PDF saved to: ${outputPath}`);
+  } finally {
+    await page.close();
+  }
 }
 
 /**
@@ -147,10 +151,12 @@ async function main() {
 
   try {
     const types = args.cvType ? [args.cvType] : Object.keys(CV_CONFIGS);
-    for (const type of types) {
-      const config = CV_CONFIGS[type];
-      await generatePDF(browser, config.path, config.output, config.title, args.preparedDate);
-    }
+    await Promise.all(
+      types.map((type) => {
+        const config = CV_CONFIGS[type];
+        return generatePDF(browser, config.path, config.output, config.title, args.preparedDate);
+      })
+    );
   } finally {
     await browser.close();
   }

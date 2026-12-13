@@ -5,10 +5,34 @@ on:
     branches:
       - master
       - main
+    paths-ignore:
+      - "README.md"
+      - "TODO.md"
+      - "CUSTOMIZE.md"
+      - "FAQ.md"
+      - "INSTALL.md"
+      - "LICENSE"
+      - ".github/workflows/axe.yml"
+      - ".github/workflows/codeql.yml"
+      - ".github/workflows/prettier.yml"
   push:
     branches:
       - master
       - main
+    paths-ignore:
+      - "README.md"
+      - "TODO.md"
+      - "CUSTOMIZE.md"
+      - "FAQ.md"
+      - "INSTALL.md"
+      - "LICENSE"
+      - ".github/workflows/axe.yml"
+      - ".github/workflows/codeql.yml"
+      - ".github/workflows/prettier.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' && github.ref != 'refs/heads/main' }}
 
 jobs:
   test:
@@ -31,10 +55,13 @@ jobs:
           cache: npm
           cache-dependency-path: scripts/package-lock.json
 
-      - name: Install PDF and image processing tools
+      - name: Install PDF rendering tools
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: "1"
         run: |
-          brew install poppler imagemagick
-          command -v convert
+          brew install poppler
+          command -v pdftoppm
 
       - name: Cache Puppeteer browser
         uses: actions/cache@v4
@@ -45,6 +72,10 @@ jobs:
       - name: Prepare site and visual checks
         id: visual_prepare
         run: bash scripts/site.sh visual:prepare
+
+      - name: Run site content checks
+        if: ${{ !cancelled() && steps.visual_prepare.outcome == 'success' }}
+        run: npm --prefix scripts run test:content
 
       - name: Run browser visual checks
         if: ${{ !cancelled() && steps.visual_prepare.outcome == 'success' }}

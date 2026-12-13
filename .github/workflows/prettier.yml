@@ -10,6 +10,10 @@ on:
       - master
       - main
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' && github.ref != 'refs/heads/main' }}
+
 jobs:
   check:
     # available images: https://github.com/actions/runner-images#available-images
@@ -25,4 +29,4 @@ jobs:
       - name: Install Prettier 💾
         run: npm ci
       - name: Prettier Check 🔎
-        run: npx prettier --check README.md TODO.md package.json scripts/package.json 'scripts/*.js' 'scripts/tests/**/*.mjs' '.github/workflows/*.yml'
+        run: npx prettier --check README.md TODO.md package.json scripts/package.json 'netlify/plugins/**/*.js' 'scripts/*.js' 'scripts/tests/**/*.mjs' '.github/workflows/*.yml'
