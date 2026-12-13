@@ -1,11 +1,6 @@
-require "active_support/all"
 require 'net/http'
 require 'json'
 require 'uri'
-
-module Helpers
-  extend ActiveSupport::NumberHelper
-end
 
 module Jekyll
   class InspireHEPCitationsTag < Liquid::Tag
@@ -14,6 +9,18 @@ module Jekyll
     def initialize(tag_name, params, tokens)
       super
       @recid = params.strip
+    end
+
+    def format_human(count)
+      if count >= 1_000_000_000
+        format('%.2gB', count / 1_000_000_000.0)
+      elsif count >= 1_000_000
+        format('%.2gM', count / 1_000_000.0)
+      elsif count >= 1_000
+        format('%.2gK', count / 1_000.0)
+      else
+        count.to_s
+      end
     end
 
     def render(context)
@@ -31,14 +38,11 @@ module Jekyll
         response = Net::HTTP.get(uri)
         data = JSON.parse(response)
 
-        # # Log the response for debugging
-        # puts "API Response: #{data.inspect}"
-
         # Extract citation count from the JSON data
         citation_count = data["hits"]["hits"][0]["metadata"]["citation_count"].to_i
 
         # Format the citation count for readability
-        citation_count = Helpers.number_to_human(citation_count, format: '%n%u', precision: 2, units: { thousand: 'K', million: 'M', billion: 'B' })
+        citation_count = format_human(citation_count)
 
       rescue Exception => e
         # Handle any errors that may occur during fetching

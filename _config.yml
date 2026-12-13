@@ -170,10 +170,10 @@ exclude:
   - Gemfile.lock
   - INSTALL.md
   - LICENSE
+  - netlify/
   - netlify.toml
   - package.json
   - package-lock.json
-  - PLAN_Accelerate_Build.md
   - .cache/
   - _pages/about_einstein.md
   # Unused al-folio demonstration pages and collections.
@@ -191,26 +191,47 @@ exclude:
   - purgecss.config.js
   - README.md
   - readme_preview/
-  - requirements.txt
   - scripts/
   - TODO.md
   - tmp/
   - vendor
+  # Unused theme scripts, stylesheets, and source maps (keep files in repo in case features are re-enabled).
+  - assets/css/bootstrap.min.css.map
+  - assets/css/bootstrap-toc.min.css
+  - assets/css/jupyter.css
+  - assets/css/jupyter-grade3.css
+  - assets/css/jupyter-monokai.css
+  - assets/css/mdb.min.css
+  - assets/css/mdb.min.css.map
+  - assets/js/bootstrap.bundle.min.js.map
+  - assets/js/bootstrap-toc.min.js
+  - assets/js/chartjs-setup.js
+  - assets/js/diff2html-setup.js
+  - assets/js/distillpub/
+  - assets/js/echarts-setup.js
+  - assets/js/leaflet-setup.js
+  - assets/js/mermaid-setup.js
+  - assets/js/newsletter.js
+  - assets/js/plotly-setup.js
+  - assets/js/pseudocode-setup.js
+  - assets/js/search/
+  - assets/js/search-setup.js
+  - assets/js/shortcut-key.js
+  - assets/js/tabs.min.js
+  - assets/js/tooltips-setup.js
+  - assets/js/typograms.js
+  - assets/js/vega-setup.js
+  - assets/js/venobox-setup.js
+  - assets/js/wechat.js
 # Plug-ins
 plugins:
   - jekyll-email-protect
-  - jekyll-imagemagick
-  - jekyll-jupyter-notebook
   - jekyll-link-attributes
   - jekyll-minifier
   - jekyll-regex-replace
   - jekyll/scholar
   - jekyll-sitemap
-  - jekyll-tabs
   - jekyll-terser
-  - jekyll-toc
-  - jekyll-twitter-plugin
-  - jemoji
 
 # Sitemap settings
 defaults:
@@ -351,24 +372,15 @@ external_links:
 # Responsive WebP Images
 # -----------------------------------------------------------------------------
 
-# MAKE SURE imagemagick is installed and on your PATH before enabling imagemagick. In a terminal, run:
-#   convert -version
+# Pre-generated WebP widths live alongside source images in assets/img/ so the
+# build does not require ImageMagick or jekyll-imagemagick. _includes/figure.liquid
+# reads `imagemagick.enabled` and `imagemagick.widths` to emit `<source srcset>`.
 imagemagick:
-  enabled: true # enables responsive images for your site
+  enabled: true
   widths:
     - 480
     - 800
     - 1400
-  input_directories:
-    - assets/img/
-  input_formats:
-    - ".jpg"
-    - ".jpeg"
-    - ".png"
-    - ".tiff"
-    - ".gif"
-  output_formats:
-    webp: "-quality 85"
 
 # Lazy loading images
 #   If you enable lazy loading, all images will add the loading="lazy" attribute.

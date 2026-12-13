@@ -8,8 +8,7 @@ bash scripts/site.sh test
 
 The command installs the pinned test dependencies, verifies the repository-local
 Puppeteer browser, and performs a production Jekyll build before running tests.
-The build requires ImageMagick's `convert` command for Jekyll image processing;
-the PDF visual tests require Poppler's `pdftoppm` command.
+The PDF visual tests require Poppler's `pdftoppm` command.
 
 Netlify runs `bash scripts/site.sh netlify`. After the production build, it checks
 site content and routes, generates the current CV PDFs, then validates their PDF
@@ -31,10 +30,10 @@ bash scripts/site.sh visual:browser
 bash scripts/site.sh visual:pdf
 ```
 
-The browser and PDF steps are independent once setup succeeds, so both can
-report failures in one workflow run. For one local command that runs both visual
-suites, use `bash scripts/site.sh visual`. Visual checks use the fixed
-`2026-07-29` PDF date and do not repeat Netlify's content checks.
+The content, browser, and PDF steps are independent once setup succeeds, so all
+three can report failures in one workflow run. For one local command that runs
+both visual suites, use `bash scripts/site.sh visual`. Visual checks use the
+fixed `2026-07-29` PDF date.
 
 Visual comparisons require matching dimensions, ignore detected antialiasing,
 and use a 0.1 perceptual color threshold with at most 0.07% differing pixels.

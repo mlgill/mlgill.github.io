@@ -14,7 +14,7 @@ Source for the personal academic website of Michelle Lynn Gill, Ph.D. ([michelle
 
 ## Quick start
 
-Runtime versions are pinned in [`.ruby-version`](.ruby-version) (`Ruby 3.3.10` with Bundler) and [`.node-version`](.node-version) (`Node.js 24.18.0` with npm); Netlify and GitHub Actions read the same files. Local development also requires Python 3 (static server), ImageMagick (`convert` for Jekyll image processing), and Poppler (`pdftoppm` for PDF visual regression tests, e.g., `brew install poppler` on macOS). Using `rbenv` and a Node version manager is recommended.
+Runtime versions are pinned in [`.ruby-version`](.ruby-version) (`Ruby 3.3.10` with Bundler) and [`.node-version`](.node-version) (`Node.js 24.18.0` with npm); Netlify and GitHub Actions read the same files. Local development also requires Python 3 (static server) and Poppler (`pdftoppm` for PDF visual regression tests, e.g., `brew install poppler` on macOS). Responsive WebP variants for the profile photo are pre-generated in `assets/img/`, so ImageMagick is not required. Using `rbenv` and a Node version manager is recommended.
 
 ```sh
 # 1. Install Ruby/Node dependencies and a project-local Chrome for Puppeteer
@@ -108,9 +108,9 @@ npm --prefix scripts run browser:setup    # Verify Chrome, reinstalling if missi
 
 ## Deployment and CI
 
-Netlify deploys `master` using [`netlify.toml`](netlify.toml) (`bash scripts/site.sh netlify`), generating and structurally verifying both CV PDFs before publishing `_site`.
+Netlify deploys `master` using [`netlify.toml`](netlify.toml) (`bash scripts/site.sh netlify`), generating and structurally verifying both CV PDFs before publishing `_site`. A local Netlify build plugin ([`netlify/plugins/build-cache`](netlify/plugins/build-cache/index.js)) persists `.cache/puppeteer` and `scripts/node_modules` across builds, [`scripts/netlify-ignore.sh`](scripts/netlify-ignore.sh) skips deploys on docs/CI/baseline-only commits, and `netlify.toml` sets security and `Cache-Control` headers (keeping both generated CV PDFs set to `must-revalidate`).
 
-GitHub Actions runs [`.github/workflows/site-tests.yml`](.github/workflows/site-tests.yml) (visual browser and PDF regression suite on pinned `macos-26` with cached `.cache/puppeteer` and launch verification) alongside [`.github/workflows/prettier.yml`](.github/workflows/prettier.yml) (formatting checks across `README.md`, scripts, plus workflows) on pushes and pull requests.
+GitHub Actions runs [`.github/workflows/site-tests.yml`](.github/workflows/site-tests.yml) (content checks plus visual browser and PDF regression suites on pinned `macos-26` with cached `.cache/puppeteer` and launch verification) alongside [`.github/workflows/prettier.yml`](.github/workflows/prettier.yml) (formatting checks across `README.md`, `TODO.md`, scripts, Netlify build plugin, plus workflows) on pushes and pull requests.
 
 ## License and attribution
 

@@ -1,11 +1,4 @@
 Jekyll::Hooks.register :site, :after_init do |site|
-  require 'css_parser'
-  require 'digest'
-  require 'fileutils'
-  require 'nokogiri'
-  require 'open-uri'
-  require 'uri'
-
   font_file_types = ['otf', 'ttf', 'woff', 'woff2']
   image_file_types = ['.gif', '.jpg', '.jpeg', '.png', '.webp']
 
@@ -190,6 +183,12 @@ Jekyll::Hooks.register :site, :after_init do |site|
 
   # download 3rd party libraries if required
   if site.config['third_party_libraries']['download']
+    require 'css_parser'
+    require 'digest'
+    require 'fileutils'
+    require 'nokogiri'
+    require 'open-uri'
+    require 'uri'
     site.config['third_party_libraries'].each do |key, value|
       if key != 'download'
         value['url'].each do |type, url|
