@@ -117,9 +117,9 @@ async function generatePDF(browser, htmlPath, outputPath, cvTitle, preparedDate)
     printBackground: true,
     scale: 1.0,
     margin: {
-      top: "0.4in",
+      top: "0.35in",
       right: "0.35in",
-      bottom: "0.6in",
+      bottom: "0.5in",
       left: "0.35in",
     },
     displayHeaderFooter: true,

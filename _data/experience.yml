@@ -12,8 +12,9 @@
     - Set the scientific strategy for improving Nemotron reasoning models in chemistry and lead the cross-functional effort that carries it out
     - Lead development of Litmus Bench, a chemistry-reasoning dataset and benchmark released on Hugging Face for training and evaluating Nemotron reasoning models
     - Managed the team that built and open-sourced [BioNeMo SynClaw](https://github.com/NVIDIA-BioNeMo/SynClaw), an agent harness and MCP server for benchmarking LLMs on retrosynthesis planning, with RDKit-validated routes and full tool-call traces; provided cheminformatics review, testing, and evaluation
-    - Led benchmarking efforts for virtual cell models, including internal and external collaborations (2023-2025)
-    - Technical lead and contributor for cz-benchmarks, an open-source benchmarking package for virtual cell models built with the Chan Zuckerberg Initiative (2023-2025)
+    - Managed the team that developed and open-sourced [KERMT](https://github.com/NVIDIA-BioNeMo/KERMT) with Merck, an ADMET property-prediction model pretrained on more than 11 million molecules and used in Merck's small-molecule lead optimization
+    - Team placed 3rd of 103 (direct inhibition) and 3rd of 62 (time-dependent inhibition) in the 2026 OpenADMET CYP Inhibition Blind Challenge and won an ML Innovation Award
+    - Led virtual cell model benchmarking and was technical lead and contributor for cz-benchmarks, an open-source benchmarking package built with the Chan Zuckerberg Initiative (2023-2025)
 
 - title: Scientific Lead, BioNeMo
   institution: NVIDIA
