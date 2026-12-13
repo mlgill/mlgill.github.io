@@ -114,10 +114,11 @@ async function generatePDF(browser, htmlPath, outputPath, cvTitle, preparedDate)
   await page.pdf({
     path: outputPath,
     format: "Letter",
+    preferCSSPageSize: true,
     printBackground: true,
     scale: 1.0,
     margin: {
-      top: "0.35in",
+      top: "0.55in",
       right: "0.35in",
       bottom: "0.5in",
       left: "0.35in",

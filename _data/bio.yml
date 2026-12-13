@@ -1,6 +1,6 @@
 # Bio information for CV and about pages
 
-name: Michelle Lynn Gill, PhD
+name: Michelle Lynn Gill, Ph.D.
 # Shared role, used by the about page, the CV, and the landing-page metadata.
 role:
   title: "Applied Research Manager"
@@ -9,9 +9,9 @@ role:
   team: "BioNeMo Team"
 
 bio: |
-  I am an Applied Research Manager on NVIDIA’s BioNeMo team, where I lead applied research in drug discovery and a cross-functional effort to improve NVIDIA’s Nemotron reasoning models in chemistry. My team develops domain models for drug discovery, such as ADMET property prediction; evaluations, training data, and teacher models for chemistry reasoning; and agentic drug-discovery tools.
+  I am an Applied Research Manager on NVIDIA’s BioNeMo team, leading a 14-person drug-discovery research organization and directing a cross-functional effort to advance NVIDIA’s Nemotron reasoning models in chemistry. My team also builds small-molecule ADMET models, chemistry-reasoning benchmarks and teacher models, and agentic retrosynthesis tools, partnering with Merck and the Chan Zuckerberg Initiative on open-source releases.
 
-  Previously, as a postdoctoral fellow in [Arthur Palmer’s](https://www.biochem.cumc.columbia.edu/research-labs/palmer-lab) group at Columbia University, I developed and applied nuclear magnetic resonance (NMR) spin relaxation experiments to study how enzyme dynamics shape biological function.
+  Previously, I led AI and drug-discovery research at NVIDIA and BenevolentAI, taught machine learning at Metis, developed parallelized NMR reconstruction methods at the National Cancer Institute (NIH), and completed a postdoctoral fellowship in [Arthur Palmer’s](https://www.biochem.cumc.columbia.edu/research-labs/palmer-lab) group at Columbia University studying enzyme dynamics by NMR spin relaxation.
 
 specialized_in: "Deep learning, computational biology, drug discovery, benchmarking, LLM evaluation"
 research_interests: "Virtual cell models, proteomics, NMR spectroscopy, enzyme dynamics"
