@@ -13,7 +13,7 @@ Lead the team and ongoing collaborations with pharma partners that maintain and 
 Team placed 3rd of 103 (direct inhibition) and 3rd of 62 (time-dependent inhibition) in the 2026 OpenADMET CYP Inhibition Blind Challenge and won an ML Innovation Award
 Led virtual cell model benchmarking and served as technical lead and contributor for cz-benchmarks, an open-source benchmarking package built with the Chan Zuckerberg Initiative (2023-2025)
 2019-2023 Scientific Lead, BioNeMo, NVIDIA
-R&D Manager and Scientific Lead for Clara Discovery, NVIDIA’s platform for accelerating drug discovery
+R&D Manager and Scientific Lead for Clara Discovery, NVIDIA’s platform for accelerating drug discovery; managed a five-person team
 Built BioNeMo for pre-training and fine-tuning large language models in cheminformatics and proteomics
 Managed the team that developed and trained the ProT-VAE protein design model (PNAS 2025)
 2019-2023 Senior AI and Deep Learning Scientist, NVIDIA
