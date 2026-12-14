@@ -73,7 +73,7 @@ case "$site_command" in
     prepare_pdf_environment
     build_site production
     npm --prefix scripts run test:content
-    deploy_prepared_date="$(date +%Y-%m-%d)"
+    deploy_prepared_date="$(TZ=America/New_York date +%Y-%m-%d)"
     generate_pdfs --prepared-date "$deploy_prepared_date"
     verify_pdfs
     CV_PDF_EXPECTED_DATE="$deploy_prepared_date" npm --prefix scripts run test:pdf:structure
