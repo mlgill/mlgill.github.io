@@ -21,6 +21,7 @@ fi
 if git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- \
   . \
   ':(exclude)README.md' \
+  ':(exclude)PLAN_Linux_Visual_Baselines.md' \
   ':(exclude)TODO.md' \
   ':(exclude)CUSTOMIZE.md' \
   ':(exclude)FAQ.md' \
@@ -35,6 +36,7 @@ if git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- \
   ':(exclude).git-blame-ignore-revs' \
   ':(exclude).dockerignore' \
   ':(exclude)Dockerfile' \
+  ':(exclude)docker' \
   ':(exclude)docker-compose.yml' \
   ':(exclude)docker-compose-slim.yml' \
   ':(exclude)lighthouse_results' \
@@ -46,6 +48,9 @@ if git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- \
   ':(exclude)scripts/tests/update-browser-baselines.mjs' \
   ':(exclude)scripts/tests/update-content-snapshots.mjs' \
   ':(exclude)scripts/tests/update-pdf-baselines.mjs' \
+  ':(exclude)scripts/tests/helpers/browser.mjs' \
+  ':(exclude)scripts/tests/helpers/visual-comparison.mjs' \
+  ':(exclude)scripts/tests/fixtures/content/cv-pdf-*.txt' \
   ':(exclude)scripts/tests/fixtures/browser' \
   ':(exclude)scripts/tests/fixtures/pdf'; then
   echo "No deploy-affecting files changed between $CACHED_COMMIT_REF and $COMMIT_REF; skipping Netlify build."

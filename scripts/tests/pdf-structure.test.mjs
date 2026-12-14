@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 
 import { pdfConfigurations } from "./helpers/pdf.mjs";
 import { expectedPreparedText, inspectPdf, parsePreparedDate, validatePdfStructure } from "./helpers/pdf-structure.mjs";
-import { expectedRoleText } from "./helpers/site.mjs";
+import { expectedRoleText, loadRoute, readYaml } from "./helpers/site.mjs";
 
 function preparedDate() {
   const fixedDate = process.env.CV_PDF_EXPECTED_DATE;
@@ -18,7 +18,8 @@ function preparedDate() {
 
 const preparedText = expectedPreparedText(preparedDate());
 
-test("generated CV PDFs have valid pages, content, and prepared date", async (t) => {
+test("generated CV PDFs have valid pages, content, prepared date, and public site links", async (t) => {
+  const origin = readYaml("_config.yml").url;
   for (const pdf of pdfConfigurations) {
     await t.test(pdf.name, async () => {
       assert.ok(fs.existsSync(pdf.file), `Missing ${pdf.file}`);
@@ -29,6 +30,13 @@ test("generated CV PDFs have valid pages, content, and prepared date", async (t)
         role: expectedRoleText(),
         preparedText,
       });
+
+      const { $ } = loadRoute(pdf.name === "concise" ? "/cv/concise/print/" : "/cv/print/");
+      const links = new Set(summary.pages.flatMap((page) => page.links));
+      for (const anchor of $('a[href^="/"]').toArray()) {
+        const target = new URL($(anchor).attr("href"), origin).href;
+        assert.ok(links.has(target), `${pdf.file} is missing ${target}`);
+      }
     });
   }
 });

@@ -1,0 +1,29 @@
+/* Google Fonts Roboto v51 Latin, SIL OFL 1.1 (../fonts/roboto/OFL.txt).
+   Keep the four original weights so intermediate weights match Google Fonts. */
+@font-face {
+  font-family: "Roboto";
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/roboto/roboto-v51-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/roboto/roboto-v51-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/roboto/roboto-v51-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/roboto/roboto-v51-latin.woff2") format("woff2");
+}

@@ -14,7 +14,9 @@ Source for the personal academic website of Michelle Lynn Gill, Ph.D. ([michelle
 
 ## Quick start
 
-Runtime versions are pinned in [`.ruby-version`](.ruby-version) (`Ruby 3.3.10` with Bundler) and [`.node-version`](.node-version) (`Node.js 24.18.0` with npm); Netlify and GitHub Actions read the same files. Local development also requires Python 3 (static server) and Poppler (`pdftoppm` for PDF visual regression tests, e.g., `brew install poppler` on macOS). Responsive WebP variants for the profile photo are pre-generated in `assets/img/`, so ImageMagick is not required. Using `rbenv` and a Node version manager is recommended.
+Use Ruby 3.3.10 with Bundler and Node.js 24.18.0 with npm, as pinned in [`.ruby-version`](.ruby-version) and [`.node-version`](.node-version). The local server uses Python 3. Responsive WebP images are already in `assets/img/`.
+
+For regression tests and baseline updates, start a native Linux ARM64 Docker engine with the Buildx plugin (`docker buildx version` or `docker-buildx version`). On Apple Silicon, use an ARM64 VM without Rosetta. The image supplies Chrome, fonts and Poppler. Local serving and Netlify builds run natively without Docker.
 
 ```sh
 # 1. Install Ruby/Node dependencies and a project-local Chrome for Puppeteer
@@ -33,72 +35,48 @@ bash scripts/site.sh test
 flowchart TD
     SRC["Jekyll sources + _bibliography/papers.bib"] --> BUILD["scripts/site.sh build (Ruby 3.3.10 + jekyll-scholar)"]
     BUILD --> SITE["_site/ HTML routes (including /cv/ and /cv/concise/)"]
-    SITE --> CONTENT["test:content (routes, CV parity, bibliography order, text snapshots)"]
-    SITE --> PDFGEN["scripts/generate-cv-pdf.js (project-local Puppeteer Chrome)"]
-    PDFGEN --> PDFS["GillMichelle_DescriptiveCV.pdf + GillMichelle_ConciseCV.pdf"]
-    PDFS --> STRUCT["test:pdf:structure (pdfjs-dist: page size, headings, prepared date, text)"]
-    CONTENT --> DEPLOY["Netlify deploy (scripts/site.sh netlify)"]
-    STRUCT --> DEPLOY
-    SITE --> BROWSER["test:browser (light/dark desktop + mobile PNG diffs)"]
-    PDFS --> PDFVIS["test:pdf (144 DPI Poppler pixel-exact PNG diffs + text snapshots)"]
-    BROWSER --> CI["GitHub Actions (site-tests.yml on pinned macos-26)"]
-    PDFVIS --> CI
+    SITE --> NATIVE["Netlify: content checks, deploy-date PDFs and structural checks"]
+    NATIVE --> DEPLOY["Publish _site"]
+    SITE --> ARM["Local and GitHub validation: Linux ARM64 Docker"]
+    ARM --> CONTENT["Routes, CV parity, bibliography order and snapshots"]
+    ARM --> BROWSER["Desktop and mobile screenshots in both themes"]
+    ARM --> PDFGEN["Fixed-date CV PDFs"]
+    PDFGEN --> STRUCT["Page structure, prepared date and text snapshots"]
+    PDFGEN --> PDFVIS["Pixel-exact 144 DPI page comparisons"]
 ```
 
 ## Orchestrator commands (`scripts/site.sh`)
 
-| Command                                                                 | Purpose                                                                                                                                                  |
-| :---------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bash scripts/setup.sh`                                                 | Installs Ruby and Node dependencies, installs project-local Chrome for Puppeteer, and launches Chrome once to verify it.                                 |
-| `bash scripts/site.sh serve`                                            | Builds the development site, generates both CV PDFs, verifies non-empty PDF output, and serves `_site` on `http://localhost:4000`.                       |
-| `bash scripts/site.sh build development`                                | Runs a clean Jekyll development build without generating PDFs.                                                                                           |
-| `bash scripts/site.sh netlify`                                          | Runs the exact production Netlify build: content checks, dated CV PDF generation, and `pdfjs-dist` structural validation.                                |
-| `bash scripts/site.sh test`                                             | Runs the full local regression suite: production build, `test:content`, `test:browser`, fixed-date PDF generation, `test:pdf:structure`, and `test:pdf`. |
-| `bash scripts/site.sh visual`                                           | Runs both visual suites (`test:browser` and `test:pdf`) after a single production build.                                                                 |
-| `bash scripts/site.sh visual:prepare` / `visual:browser` / `visual:pdf` | Split CI entry points used by [`.github/workflows/site-tests.yml`](.github/workflows/site-tests.yml) so browser and PDF failures report independently.   |
+| Command                                              | Purpose                                                                                                                            |
+| :--------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
+| `bash scripts/setup.sh`                              | Installs Ruby and Node dependencies, installs project-local Chrome for Puppeteer, and launches Chrome once to verify it.           |
+| `bash scripts/site.sh serve`                         | Builds the development site, generates both CV PDFs, verifies non-empty PDF output, and serves `_site` on `http://localhost:4000`. |
+| `bash scripts/site.sh build development`             | Runs a clean Jekyll development build without generating PDFs.                                                                     |
+| `bash scripts/site.sh netlify`                       | Runs the exact production Netlify build: content checks, dated CV PDF generation, and `pdfjs-dist` structural validation.          |
+| `bash scripts/site.sh test`                          | Builds the production site natively and runs content, browser and PDF checks in Docker.                                            |
+| `bash scripts/site.sh visual` / `visual:docker`      | Aliases for the full suite.                                                                                                        |
+| `bash scripts/site.sh visual:prepare`                | Builds the production site once for separate checks.                                                                               |
+| `bash scripts/site.sh visual:browser` / `visual:pdf` | Runs one suite in Docker against the prepared site.                                                                                |
+| `bash scripts/site.sh visual:update-baselines`       | Builds the site and refreshes browser images, PDF page images and all content snapshots in Docker.                                 |
 
 ## Regression testing and baselines
 
-The full suite verifies routes, CV web/print parity, `_bibliography/papers.bib` ordering, light/dark browser screenshots at desktop (`1440x1000`) and mobile (`390x844`) viewports, PDF structure, text snapshots, and 144 DPI page images for both CV editions. Visual failures write comparison PNGs (expected, actual, plus diff) under `tmp/browser/visual-diffs` or `tmp/pdfs/visual-diffs`.
+Local validation and GitHub Actions use the same [ARM64 renderer](docker/visual.Dockerfile). Building the image can require network access. Validation and baseline updates run offline (`--network none`) with the image’s own Chrome cache and Node modules.
 
-PDF regression tests pass `--prepared-date 2026-07-29` so page baselines stay deterministic and must match reviewed PNGs pixel-for-pixel with zero differences. Production Netlify builds continue to stamp the actual deploy date. Full tolerances and snapshot formats are documented in [`scripts/tests/README.md`](scripts/tests/README.md).
+Browser comparisons allow a small amount of rasterization variation. PDF checks use the fixed date `2026-07-29` and require the same number of pages, identical dimensions and **zero differing pixels** at 144 DPI. Netlify generates production PDFs with the deploy date.
 
-<details>
-<summary><strong>Updating browser baselines, PDF baselines, and content snapshots</strong></summary>
-
-Review every changed baseline image or text snapshot before committing it.
-
-After an intentional website styling change:
+Inspect failures in `tmp/browser/visual-diffs` and `tmp/pdfs/visual-diffs`. For an intentional change, review the site and both PDFs first. The following commands refresh all visual and content fixtures together, then verify them against a fresh production build.
 
 ```sh
-bash scripts/site.sh build production
-npm --prefix scripts run test:update-browser-baselines
-npm --prefix scripts run test:browser
+bash scripts/site.sh visual:update-baselines
+bash scripts/site.sh test
 ```
 
-After an intentional PDF layout change:
-
-```sh
-node scripts/generate-cv-pdf.js --prepared-date 2026-07-29
-npm --prefix scripts run test:update-pdf-baselines
-npm --prefix scripts run test:pdf
-```
-
-After an intentional content or bibliography change (updates `scripts/tests/fixtures/content`):
-
-```sh
-bash scripts/site.sh build production
-node scripts/generate-cv-pdf.js --prepared-date 2026-07-29
-npm --prefix scripts run test:update-content-snapshots
-npm --prefix scripts run test:content
-npm --prefix scripts run test:pdf
-```
-
-</details>
+Review every changed image and text fixture before committing. See the [test guide](scripts/tests/README.md) for comparison rules and ways to reuse an existing build.
 
 ## Puppeteer browser maintenance
 
-Puppeteer stores Chrome inside `.cache/puppeteer` (configured in [`.puppeteerrc.cjs`](.puppeteerrc.cjs) and git-ignored), isolating repairs from browser caches used by other projects. Setup, test, local-server, plus Netlify scripts verify Chrome automatically.
+Native setup, local serving and Netlify use the repository’s `.cache/puppeteer` directory, configured in [`.puppeteerrc.cjs`](.puppeteerrc.cjs). These maintenance commands affect only that native cache.
 
 ```sh
 npm --prefix scripts run browser:verify   # Confirm Chrome exists and launches
@@ -110,7 +88,7 @@ npm --prefix scripts run browser:setup    # Verify Chrome, reinstalling if missi
 
 Netlify deploys `main` using [`netlify.toml`](netlify.toml) (`bash scripts/site.sh netlify`), generating and structurally verifying both CV PDFs before publishing `_site`. A local Netlify build plugin ([`netlify/plugins/build-cache`](netlify/plugins/build-cache/index.js)) persists `.cache/puppeteer` and `scripts/node_modules` across builds, [`scripts/netlify-ignore.sh`](scripts/netlify-ignore.sh) skips deploys on docs/CI/baseline-only commits, and `netlify.toml` sets security and `Cache-Control` headers (keeping both generated CV PDFs set to `must-revalidate`).
 
-GitHub Actions runs [`.github/workflows/site-tests.yml`](.github/workflows/site-tests.yml) (content checks plus visual browser and PDF regression suites on pinned `macos-26` with cached `.cache/puppeteer` and launch verification) alongside [`.github/workflows/prettier.yml`](.github/workflows/prettier.yml) (formatting checks across `README.md`, `TODO.md`, scripts, Netlify build plugin, plus workflows) on pushes and pull requests.
+On qualifying pushes and pull requests, [site tests](.github/workflows/site-tests.yml) run on `ubuntu-24.04-arm`. GitHub Actions caches Bundler dependencies and Docker layers, builds the site once and runs the ARM64 container against it. Failed runs upload available comparison images for seven days. [Prettier](.github/workflows/prettier.yml) checks formatting separately.
 
 ## License and attribution
 

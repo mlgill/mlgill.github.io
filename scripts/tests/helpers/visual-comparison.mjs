@@ -1,8 +1,8 @@
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
 
-// Hosted macOS image updates can change low-level text rasterization. Use a
-// small color tolerance, exclude detected antialiasing, and cap total drift.
+// Browser screenshots allow minor rasterization differences. PDF pages
+// use a separate, exact pixel comparison.
 export const visualDifferenceThreshold = 0.1;
 export const maximumVisualDifferenceRatio = 0.0007;
 

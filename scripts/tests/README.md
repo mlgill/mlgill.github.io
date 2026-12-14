@@ -1,14 +1,38 @@
 # Site regression tests
 
-Run the complete production-build and CV test suite from the repository root:
+## Run the suite
+
+From the repository root, use the project's Ruby and Bundler setup and a running
+native Linux ARM64 Docker engine. Docker needs the Buildx plugin for the BuildKit
+features in [the renderer Dockerfile](../../docker/visual.Dockerfile). On Apple
+Silicon, select an ARM64 VM without Rosetta. Check the plugin and engine, then run
+the full suite.
 
 ```sh
+docker buildx version || docker-buildx version
+docker info --format '{{.OSType}}/{{.Architecture}}'  # linux/aarch64 or linux/arm64
 bash scripts/site.sh test
 ```
 
-The command installs the pinned test dependencies, verifies the repository-local
-Puppeteer browser, and performs a production Jekyll build before running tests.
-The PDF visual tests require Poppler's `pdftoppm` command.
+Jekyll builds `_site` on the host. GitHub Actions uses `ubuntu-24.04-arm` and
+caches Docker layers. Both environments run content, browser and PDF checks in
+the same Linux ARM64 image. A content or browser failure still lets the other
+checks run. The image supplies Node, Puppeteer Chrome, fonts and Poppler, leaving
+native `scripts/node_modules` and `.cache/puppeteer` alone.
+
+Building the image can download packages and Chrome. The validation container
+runs offline with `--network none`, including during baseline updates. Browser tests
+serve the site on loopback, block external requests and flag external stylesheets
+and fonts. To reuse a production build, run `bash docker/run.sh test`. To rerun
+just one suite, choose the corresponding command after preparation.
+
+```sh
+bash scripts/site.sh visual:prepare  # Skip if the production build is current
+bash scripts/site.sh visual:browser
+bash scripts/site.sh visual:pdf
+```
+
+## Production PDF checks
 
 Netlify runs `bash scripts/site.sh netlify`. After the production build, it checks
 site content and routes, generates the current CV PDFs, then validates their PDF
@@ -16,70 +40,48 @@ structure before publishing. The build supplies the same explicit date to PDF
 generation and validation, including across midnight. The PDF structure check uses pinned `pdfjs-dist`
 and needs no Poppler installation. It checks Letter page size, the shared role,
 section headings, the actual prepared date on every page, and body text on
-every page. Run it against freshly generated PDFs with:
+every page. It also rejects local file links, checks that site links lead to the public domain
+and limits the concise CV to four pages. Run it against freshly generated PDFs with:
 
 ```sh
 CV_PDF_EXPECTED_DATE=YYYY-MM-DD npm --prefix scripts run test:pdf:structure
 ```
 
-GitHub can run the visual checks in separate steps after a shared setup/build:
+## Visual comparisons
+
+**Browser screenshots** cover the landing page, CV, publications, presentations
+and patents in light and dark themes. Desktop (1440×1000) and mobile (390×844)
+captures use a device scale factor of 2. Chrome waits for images and fonts and
+disables animations. Screenshots must match the dimensions of the reviewed
+images in `scripts/tests/fixtures/browser`. Pixelmatch ignores detected
+antialiasing, uses a perceptual threshold of 0.1 and allows at most 0.07% of
+pixels to differ.
+
+**PDF pages** use the fixed prepared date `2026-07-29`. Poppler's `pdftoppm`
+renders every page of both CVs at 144 DPI. Page counts and dimensions must
+match `scripts/tests/fixtures/pdf`. Every decoded pixel must match exactly,
+including antialiased edges. A single changed pixel fails the comparison.
+
+For pixel mismatches, inspect the expected, actual and difference images in
+`tmp/browser/visual-diffs` or `tmp/pdfs/visual-diffs`. GitHub uploads available
+differences on failure and keeps the artifacts for seven days.
+
+## Refresh visual baselines
+
+Review the intended changes in the site and both PDFs before refreshing.
+One command updates browser images, PDF pages and all content snapshots together.
+Run the full suite afterward to verify the new fixtures.
 
 ```sh
-bash scripts/site.sh visual:prepare
-bash scripts/site.sh visual:browser
-bash scripts/site.sh visual:pdf
+bash scripts/site.sh visual:update-baselines
+bash scripts/site.sh test
 ```
 
-The content, browser, and PDF steps are independent once setup succeeds, so all
-three can report failures in one workflow run. For one local command that runs
-both visual suites, use `bash scripts/site.sh visual`. Visual checks use the
-fixed `2026-07-29` PDF date.
-
-Visual comparisons require matching dimensions, ignore detected antialiasing,
-and use a 0.1 perceptual color threshold with at most 0.07% differing pixels.
-This accommodates small macOS rasterization differences while retaining checks
-for missing content and layout changes. The comparator has negative controls
-for removed and shifted elements; browser captures also require loaded images
-and icon fonts. GitHub pins the macOS major version, and missing browser caches
-are rebuilt using the pinned Puppeteer browser.
-
-The browser visual tests capture the landing page, CV, publications,
-presentations, and patents in light and dark themes at desktop (1440×1000) and
-mobile (390×844) sizes, rendered at a device scale factor of 2 so each CSS pixel
-is a 2×2 block in the PNG. That keeps glyph-edge rasterization noise, which
-varies between runs on hosted macOS, a small fraction of the allowed difference
-while a shifted or missing element still exceeds it. The pinned Puppeteer
-browser blocks external dynamic scripts, waits for fonts and images, disables
-animation, and compares against the reviewed PNG fixtures in
-`scripts/tests/fixtures/browser` within the tolerance described above.
-
-After an intentional website content or styling change, review the generated site and
-update the fixtures explicitly:
-
-```sh
-bash scripts/site.sh build production
-npm --prefix scripts run test:update-browser-baselines
-npm --prefix scripts run test:browser
-```
-
-Browser visual failures place expected, actual, and diff images under
-`tmp/browser/visual-diffs`.
-
-The PDF visual tests use `pdftoppm` from Poppler. They render
-every page at 144 DPI and require an exact pixel-for-pixel match with the reviewed
-PNG fixtures in `scripts/tests/fixtures/pdf`.
-
-After an intentional PDF content or layout change, review the generated PDFs and update the
-fixtures explicitly:
-
-```sh
-node scripts/generate-cv-pdf.js --prepared-date 2026-07-29
-npm --prefix scripts run test:update-pdf-baselines
-npm --prefix scripts run test:pdf
-```
-
-Visual failures save expected, actual, and diff images under
-`tmp/pdfs/visual-diffs`.
+The updater builds the production site, generates fixed-date PDFs and checks
+their structure. It stages the new fixtures inside the container, runs the
+content checks against them and then copies the `browser/`, `pdf/` and `content/`
+directories into `scripts/tests/fixtures/`. Review every changed screenshot, page
+break, text snapshot and bibliography entry before committing.
 
 ## Publications
 
@@ -108,15 +110,5 @@ checked by `content-snapshots.test.mjs` and `pdf-snapshots.test.mjs`:
 The first three groups run in `test:content`. The PDF text group runs in
 `test:pdf`, after the PDFs are generated with the fixed date `2026-07-29`.
 
-After an intentional content change, review the site and PDFs and update all
-snapshots explicitly (the PDF snapshots need the PDFs generated first):
-
-```sh
-bash scripts/site.sh build production
-node scripts/generate-cv-pdf.js --prepared-date 2026-07-29
-npm --prefix scripts run test:update-content-snapshots
-npm --prefix scripts run test:content
-npm --prefix scripts run test:pdf
-```
-
-Review every changed snapshot before committing it.
+Use the [baseline refresh](#refresh-visual-baselines) for intentional content or
+bibliography changes. The container generates the PDFs before extracting their text.

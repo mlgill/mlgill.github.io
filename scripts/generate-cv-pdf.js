@@ -14,6 +14,7 @@
 const puppeteer = require("puppeteer");
 const path = require("path");
 const fs = require("fs");
+const siteUrl = require("yaml").parse(fs.readFileSync(path.join(__dirname, "../_config.yml"), "utf8")).url;
 
 // Parse command line arguments
 function parseArgs() {
@@ -108,6 +109,13 @@ async function generatePDF(browser, htmlPath, outputPath, cvTitle, preparedDate)
 
     await page.goto(`file://${htmlPath}`, { waitUntil: "load", timeout: 60000 });
     await page.evaluate(() => document.fonts.ready);
+
+    // Resolve site links for PDF readers while keeping fonts and other resources local.
+    await page.evaluate((origin) => {
+      for (const link of document.querySelectorAll('a[href^="/"]')) {
+        link.href = new URL(link.getAttribute("href"), origin).href;
+      }
+    }, siteUrl);
 
     // Emulate print media for proper print styles
     await page.emulateMediaType("print");

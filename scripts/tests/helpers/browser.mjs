@@ -83,7 +83,7 @@ export async function captureBrowserScreenshots(outputRoot) {
 
 async function captureCase(browser, origin, route, viewport, theme, outputFile) {
   const page = await browser.newPage();
-  const failedLocalRequests = [];
+  const assetFailures = [];
   const additionalCaptures = [];
 
   try {
@@ -97,24 +97,35 @@ async function captureCase(browser, origin, route, viewport, theme, outputFile) 
     await page.setRequestInterception(true);
     page.on("request", (request) => {
       const requestUrl = new URL(request.url());
-      const isLocal = requestUrl.origin === origin;
-      const isVisualDependency = request.resourceType() === "stylesheet" || request.resourceType() === "font";
-
-      if (isLocal || isVisualDependency) {
+      if (requestUrl.origin === origin) {
         request.continue();
       } else {
+        if (["stylesheet", "font"].includes(request.resourceType())) {
+          assetFailures.push(`External ${request.resourceType()}: ${request.url()}`);
+        }
         request.abort();
       }
     });
+    page.on("response", (response) => {
+      if (!response.ok() && ["stylesheet", "font"].includes(response.request().resourceType())) {
+        assetFailures.push(`${response.status()} ${response.url()}`);
+      }
+    });
     page.on("requestfailed", (request) => {
-      if (request.url().startsWith(origin)) {
-        failedLocalRequests.push(`${request.method()} ${request.url()}: ${request.failure()?.errorText}`);
+      if (new URL(request.url()).origin === origin) {
+        assetFailures.push(`${request.method()} ${request.url()}: ${request.failure()?.errorText}`);
       }
     });
 
     await page.goto(`${origin}${route.route}`, { waitUntil: "networkidle2" });
     await page.waitForFunction((selectedTheme) => document.documentElement.getAttribute("data-theme") === selectedTheme, {}, theme);
-    await page.evaluate(() => document.fonts.ready);
+    const robotoLoaded = await page.evaluate(async () => {
+      await document.fonts.ready;
+      return [...document.fonts].some((font) => font.family === "Roboto" && font.status === "loaded");
+    });
+    if (!robotoLoaded) {
+      assetFailures.push("Roboto did not load");
+    }
     await page.evaluate(async () => {
       await Promise.all(
         [...document.images].map(
@@ -185,8 +196,8 @@ async function captureCase(browser, origin, route, viewport, theme, outputFile) 
       throw new Error(`Expected social icon glyph was not rendered: ${JSON.stringify(icons)}`);
     }
 
-    if (failedLocalRequests.length > 0) {
-      throw new Error(`Local browser assets failed to load:\n${failedLocalRequests.join("\n")}`);
+    if (assetFailures.length > 0) {
+      throw new Error(`Browser assets failed to load:\n${assetFailures.join("\n")}`);
     }
 
     await page.screenshot({

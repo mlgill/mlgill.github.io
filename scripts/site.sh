@@ -4,10 +4,8 @@ set -euo pipefail
 repository_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repository_root"
 
-visual_pdf_date="2026-07-29"
-
 usage() {
-  echo "Usage: $0 build <development|production> | netlify | test | visual | visual:prepare | visual:browser | visual:pdf | serve" >&2
+  echo "Usage: $0 build <development|production> | netlify | test | visual | visual:docker | visual:update-baselines | visual:prepare | visual:browser | visual:pdf | serve" >&2
 }
 
 require_no_arguments() {
@@ -80,46 +78,18 @@ case "$site_command" in
     verify_pdfs
     CV_PDF_EXPECTED_DATE="$deploy_prepared_date" npm --prefix scripts run test:pdf:structure
     ;;
-  test)
+  test|visual|visual:docker|visual:update-baselines)
     require_no_arguments "$site_command" "$#"
-    prepare_pdf_environment
     build_site production
-    npm --prefix scripts run test:content
-    npm --prefix scripts run test:browser
-    generate_pdfs --prepared-date "$visual_pdf_date"
-    CV_PDF_EXPECTED_DATE="$visual_pdf_date" npm --prefix scripts run test:pdf:structure
-    npm --prefix scripts run test:pdf
-    ;;
-  visual)
-    require_no_arguments "$site_command" "$#"
-    prepare_pdf_environment
-    build_site production
-    visual_failed=0
-    if ! npm --prefix scripts run test:browser; then
-      visual_failed=1
-    fi
-    if generate_pdfs --prepared-date "$visual_pdf_date"; then
-      if ! npm --prefix scripts run test:pdf; then
-        visual_failed=1
-      fi
-    else
-      visual_failed=1
-    fi
-    exit "$visual_failed"
+    exec bash docker/run.sh "$site_command"
     ;;
   visual:prepare)
     require_no_arguments "$site_command" "$#"
-    prepare_pdf_environment
     build_site production
     ;;
-  visual:browser)
+  visual:browser|visual:pdf)
     require_no_arguments "$site_command" "$#"
-    npm --prefix scripts run test:browser
-    ;;
-  visual:pdf)
-    require_no_arguments "$site_command" "$#"
-    generate_pdfs --prepared-date "$visual_pdf_date"
-    npm --prefix scripts run test:pdf
+    exec bash docker/run.sh "$site_command"
     ;;
   serve)
     require_no_arguments "$site_command" "$#"

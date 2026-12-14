@@ -18,8 +18,8 @@ stamp_file="scripts/node_modules/.package-lock.sha256"
 if [[ -d scripts/node_modules && -f "$stamp_file" && "$(cat "$stamp_file")" == "$lockfile_hash" ]]; then
   echo "Using cached scripts/node_modules (scripts/package-lock.json unchanged)."
 else
-  npm --prefix scripts ci --include=dev
+  npm --prefix scripts ci --include=dev --prefer-offline
   printf '%s\n' "$lockfile_hash" > "$stamp_file"
 fi
 
-npm --prefix scripts run browser:setup
+bash scripts/setup-puppeteer.sh
