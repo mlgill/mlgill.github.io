@@ -163,6 +163,7 @@ exclude:
   - CONTRIBUTING.md
   - CUSTOMIZE.md
   - Dockerfile
+  - docker/
   - docker-compose.yml
   - docker-compose-slim.yml
   - FAQ.md
@@ -174,6 +175,7 @@ exclude:
   - netlify.toml
   - package.json
   - package-lock.json
+  - PLAN_Linux_Visual_Baselines.md
   - .cache/
   - _pages/about_einstein.md
   # Unused al-folio demonstration pages and collections.

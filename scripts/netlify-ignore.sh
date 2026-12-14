@@ -21,6 +21,7 @@ fi
 if git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- \
   . \
   ':(exclude)README.md' \
+  ':(exclude)PLAN_Linux_Visual_Baselines.md' \
   ':(exclude)TODO.md' \
   ':(exclude)CUSTOMIZE.md' \
   ':(exclude)FAQ.md' \
@@ -35,6 +36,7 @@ if git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- \
   ':(exclude).git-blame-ignore-revs' \
   ':(exclude).dockerignore' \
   ':(exclude)Dockerfile' \
+  ':(exclude)docker' \
   ':(exclude)docker-compose.yml' \
   ':(exclude)docker-compose-slim.yml' \
   ':(exclude)lighthouse_results' \
