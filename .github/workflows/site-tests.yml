@@ -32,60 +32,43 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
+permissions:
+  contents: read
+
 jobs:
   test:
-    # Pin the macOS major to reduce drift from macos-latest upgrades.
-    runs-on: macos-26
-
+    runs-on: ubuntu-24.04-arm
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Build production site
+        run: bash scripts/site.sh build production
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build ARM64 renderer
+        uses: docker/build-push-action@v6
         with:
-          node-version-file: ".node-version"
-          cache: npm
-          cache-dependency-path: scripts/package-lock.json
+          context: .
+          file: docker/visual.Dockerfile
+          platforms: linux/arm64
+          load: true
+          tags: site-renderer:arm64
+          cache-from: type=gha,scope=site-renderer-arm64
+          cache-to: type=gha,scope=site-renderer-arm64,mode=min
 
-      - name: Install PDF rendering tools
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: "1"
-          HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: "1"
-        run: |
-          brew install poppler
-          command -v pdftoppm
-
-      - name: Cache Puppeteer browser
-        uses: actions/cache@v4
-        with:
-          path: .cache/puppeteer
-          key: ${{ runner.os }}-${{ runner.arch }}-puppeteer-${{ hashFiles('scripts/package-lock.json', '.puppeteerrc.cjs') }}
-
-      - name: Prepare site and visual checks
-        id: visual_prepare
-        run: bash scripts/site.sh visual:prepare
-
-      - name: Run site content checks
-        if: ${{ !cancelled() && steps.visual_prepare.outcome == 'success' }}
-        run: npm --prefix scripts run test:content
-
-      - name: Run browser visual checks
-        if: ${{ !cancelled() && steps.visual_prepare.outcome == 'success' }}
-        run: bash scripts/site.sh visual:browser
-
-      - name: Run PDF visual checks
-        if: ${{ !cancelled() && steps.visual_prepare.outcome == 'success' }}
-        run: bash scripts/site.sh visual:pdf
+      - name: Check content, browser screenshots and CV PDFs
+        run: bash docker/run.sh test site-renderer:arm64
 
       - name: Upload PDF visual differences
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: cv-pdf-visual-differences
           path: tmp/pdfs/visual-diffs
@@ -94,7 +77,7 @@ jobs:
 
       - name: Upload browser visual differences
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: browser-visual-differences
           path: tmp/browser/visual-diffs

@@ -1,0 +1,10 @@
+**
+!.node-version
+!.puppeteerrc.cjs
+!scripts/
+scripts/**
+!scripts/package.json
+!scripts/package-lock.json
+!docker/
+docker/**
+!docker/validate.sh

@@ -8,7 +8,7 @@ import { PNG } from "pngjs";
 import { actualRoot, baselineRoot, diffRoot, listPageImages, pdfConfigurations, renderPdf, visualPdfDate } from "./helpers/pdf.mjs";
 import { expectedPreparedText, inspectPdf, parsePreparedDate, validatePdfStructure } from "./helpers/pdf-structure.mjs";
 import { expectedRoleText } from "./helpers/site.mjs";
-import { compareScreenshotPixels } from "./helpers/visual-comparison.mjs";
+import pixelmatch from "pixelmatch";
 
 const preparedText = expectedPreparedText(parsePreparedDate(visualPdfDate));
 
@@ -54,19 +54,16 @@ function comparePage(pdfName, pageNumber, expectedFile, actualFile) {
   assert.equal(actual.width, expected.width, `${pdfName} page ${pageNumber} width changed`);
   assert.equal(actual.height, expected.height, `${pdfName} page ${pageNumber} height changed`);
 
-  const { differentPixels, allowedDifferentPixels, diff } = compareScreenshotPixels(expected.data, actual.data, expected.width, expected.height);
+  if (expected.data.equals(actual.data)) return;
 
-  if (diff) {
-    const outputDirectory = path.join(diffRoot, pdfName);
-    fs.mkdirSync(outputDirectory, { recursive: true });
-    const prefix = `page-${String(pageNumber).padStart(2, "0")}`;
-    fs.copyFileSync(expectedFile, path.join(outputDirectory, `${prefix}-expected.png`));
-    fs.copyFileSync(actualFile, path.join(outputDirectory, `${prefix}-actual.png`));
-    fs.writeFileSync(path.join(outputDirectory, `${prefix}-diff.png`), PNG.sync.write(diff));
-  }
+  const diff = new PNG({ width: expected.width, height: expected.height });
+  pixelmatch(expected.data, actual.data, diff.data, expected.width, expected.height, { threshold: 0, includeAA: true });
+  const outputDirectory = path.join(diffRoot, pdfName);
+  fs.mkdirSync(outputDirectory, { recursive: true });
+  const prefix = `page-${String(pageNumber).padStart(2, "0")}`;
+  fs.copyFileSync(expectedFile, path.join(outputDirectory, `${prefix}-expected.png`));
+  fs.copyFileSync(actualFile, path.join(outputDirectory, `${prefix}-actual.png`));
+  fs.writeFileSync(path.join(outputDirectory, `${prefix}-diff.png`), PNG.sync.write(diff));
 
-  assert.ok(
-    differentPixels <= allowedDifferentPixels,
-    `${pdfName} page ${pageNumber} differs from baseline by ${differentPixels} pixels (maximum ${allowedDifferentPixels}); visual artifacts are in ${diffRoot}`
-  );
+  assert.fail(`${pdfName} page ${pageNumber} pixels differ. See ${diffRoot}`);
 }
