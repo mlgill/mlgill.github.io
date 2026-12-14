@@ -16,7 +16,15 @@ esac
 if [[ $# == 2 ]]; then
   image="$2"
 else
-  image="$(docker build --platform linux/arm64 -q -f docker/visual.Dockerfile .)"
+  if docker buildx version >/dev/null 2>&1; then
+    builder=(docker buildx)
+  elif command -v docker-buildx >/dev/null; then
+    builder=(docker-buildx)
+  else
+    echo "Install Docker Buildx to build the ARM64 renderer." >&2
+    exit 1
+  fi
+  image="$("${builder[@]}" build --load --platform linux/arm64 -q -f docker/visual.Dockerfile .)"
 fi
 
 mkdir -p tmp/browser tmp/pdfs

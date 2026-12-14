@@ -17,6 +17,12 @@ case "$1" in
     npm --prefix scripts run test:update-content-snapshots
     npm --prefix scripts run test:content
     cp -R scripts/tests/fixtures/{browser,pdf,content} /output/
+    # A shorter CV must not keep pages from the previous baseline.
+    for page in /output/pdf/*/page-*.png; do
+      if [[ ! -f "scripts/tests/fixtures/${page#/output/}" ]]; then
+        rm -f "$page"
+      fi
+    done
     ;;
   visual:browser)
     npm --prefix scripts run test:browser
