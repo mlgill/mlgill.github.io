@@ -13,6 +13,7 @@ module Jekyll
         raise Errors::FatalException, "Unable to determine the latest Git commit date."
       end
 
+      site.config["release_commit"] = ENV["COMMIT_REF"]
       site.config["last_commit_date"] = DateTime.iso8601(timestamp.strip)
     rescue ArgumentError => e
       raise Errors::FatalException, "Unable to parse the latest Git commit date: #{e.message}"

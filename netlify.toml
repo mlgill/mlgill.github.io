@@ -6,6 +6,9 @@
 [[plugins]]
   package = "./netlify/plugins/build-cache"
 
+[[plugins]]
+  package = "./netlify/plugins/verify-deployment"
+
 [[redirects]]
   from = "https://michellelynngill.netlify.app/*"
   to = "https://michellelynngill.com/:splat"
@@ -79,9 +82,9 @@
 [[headers]]
   for = "/assets/pdf/GillMichelle_DescriptiveCV.pdf"
   [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
+    Cache-Control = "no-cache, no-store, must-revalidate"
 
 [[headers]]
   for = "/assets/pdf/GillMichelle_ConciseCV.pdf"
   [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
+    Cache-Control = "no-cache, no-store, must-revalidate"
