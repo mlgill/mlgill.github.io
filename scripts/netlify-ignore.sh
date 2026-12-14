@@ -48,6 +48,9 @@ if git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- \
   ':(exclude)scripts/tests/update-browser-baselines.mjs' \
   ':(exclude)scripts/tests/update-content-snapshots.mjs' \
   ':(exclude)scripts/tests/update-pdf-baselines.mjs' \
+  ':(exclude)scripts/tests/helpers/browser.mjs' \
+  ':(exclude)scripts/tests/helpers/visual-comparison.mjs' \
+  ':(exclude)scripts/tests/fixtures/content/cv-pdf-*.txt' \
   ':(exclude)scripts/tests/fixtures/browser' \
   ':(exclude)scripts/tests/fixtures/pdf'; then
   echo "No deploy-affecting files changed between $CACHED_COMMIT_REF and $COMMIT_REF; skipping Netlify build."
