@@ -20,7 +20,7 @@
     "test:update-pdf-baselines": "node tests/update-pdf-baselines.mjs"
   },
   "dependencies": {
-    "puppeteer": "25.4.0"
+    "puppeteer": "26.1.0"
   },
   "devDependencies": {
     "cheerio": "^1.1.2",
