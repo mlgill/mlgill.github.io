@@ -37,6 +37,7 @@ flowchart TD
     BUILD --> SITE["_site/ HTML routes (including /cv/ and /cv/concise/)"]
     SITE --> NATIVE["Netlify: content checks, deploy-date PDFs and structural checks"]
     NATIVE --> DEPLOY["Publish _site"]
+    DEPLOY --> VERIFY["Check public commit, CV downloads and caching"]
     SITE --> ARM["Local and GitHub validation: Linux ARM64 Docker"]
     ARM --> CONTENT["Routes, CV parity, bibliography order and snapshots"]
     ARM --> BROWSER["Desktop and mobile screenshots in both themes"]
@@ -86,9 +87,19 @@ npm --prefix scripts run browser:setup    # Verify Chrome, reinstalling if missi
 
 ## Deployment and CI
 
-Netlify deploys `main` using [`netlify.toml`](netlify.toml) (`bash scripts/site.sh netlify`), generating and structurally verifying both CV PDFs before publishing `_site`. A local Netlify build plugin ([`netlify/plugins/build-cache`](netlify/plugins/build-cache/index.js)) persists `.cache/puppeteer` and `scripts/node_modules` across builds, [`scripts/netlify-ignore.sh`](scripts/netlify-ignore.sh) skips deploys on docs/CI/baseline-only commits, and `netlify.toml` sets security and `Cache-Control` headers (keeping both generated CV PDFs set to `must-revalidate`).
+### Releasing changes
 
-On qualifying pushes and pull requests, [site tests](.github/workflows/site-tests.yml) run on `ubuntu-24.04-arm`. GitHub Actions caches Bundler dependencies and Docker layers, builds the site once and runs the ARM64 container against it. Failed runs upload available comparison images for seven days. [Prettier](.github/workflows/prettier.yml) checks formatting separately.
+1. Open a pull request against `main`. GitHub requires the branch to be up to date and **Site and CV validation** to pass. No second reviewer is required.
+2. Review the Netlify preview for site changes. [Site tests](.github/workflows/site-tests.yml) run on Linux ARM64 against the proposed merge. A README-only change reports success without building the renderer. Failed visual comparisons are available as artifacts for seven days.
+3. Merge the PR. Netlify builds production from `main`. GitHub skips the duplicate visual run. Use **Run workflow** under Site and CV visual tests for a manual rerun.
+
+### Production checks and recovery
+
+Netlify runs `bash scripts/site.sh netlify` using [netlify.toml](netlify.toml). It checks content and validates both PDFs before publishing. The PDFs use the New York build date. The site footer uses the source commit date. The [build cache](netlify/plugins/build-cache/index.js) reuses Chrome and Node dependencies. [Deploy filtering](scripts/netlify-ignore.sh) skips changes limited to documentation, CI and visual fixtures.
+
+The [release check](netlify/plugins/verify-deployment/index.js) runs after publishing. It verifies the commit on the homepage and both CV pages, checks the PDF cache policy and compares both downloads with the validated files. A failure appears in the Netlify deploy log and does not undo the publish. Check the public URLs and deploy log first. If visitors received a broken release, republish the last known good deployment in Netlify and revert the offending change through a PR.
+
+[Prettier](.github/workflows/prettier.yml) and [CodeQL](.github/workflows/codeql.yml) run separately. [Dependabot](.github/dependabot.yml) groups GitHub Actions version updates monthly for review.
 
 ## License and attribution
 
