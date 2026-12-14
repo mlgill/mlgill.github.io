@@ -38,7 +38,12 @@ export async function inspectPdf(file) {
       const page = await document.getPage(number);
       const { width, height } = page.getViewport({ scale: 1 });
       const items = (await page.getTextContent()).items;
+      // PDF.js omits file: targets from url but retains them in unsafeUrl.
+      const links = (await page.getAnnotations())
+        .filter((annotation) => annotation.subtype === "Link" && annotation.unsafeUrl)
+        .map((annotation) => annotation.unsafeUrl);
       pages.push({
+        links,
         width,
         height,
         text: normalizeText(items.map((item) => item.str).join(" ")),
@@ -65,9 +70,17 @@ export function validatePdfStructure(summary, { file, title, role, preparedText 
   if (summary.pages.length === 0) {
     throw new Error(`${file} has no pages`);
   }
+  if (title === "Concise CV" && summary.pages.length > 4) {
+    throw new Error(`${file} has ${summary.pages.length} pages, exceeding the 4-page limit`);
+  }
 
   for (const [index, page] of summary.pages.entries()) {
     const pageLabel = `${file} page ${index + 1}`;
+    for (const link of page.links) {
+      if (/^file:/i.test(link)) {
+        throw new Error(`${pageLabel} links to a local file: ${link}`);
+      }
+    }
     if (Math.abs(page.width - letterWidthPoints) > pageSizeTolerancePoints || Math.abs(page.height - letterHeightPoints) > pageSizeTolerancePoints) {
       throw new Error(`${pageLabel} is not US Letter size`);
     }
