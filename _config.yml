@@ -203,7 +203,6 @@ exclude:
   - assets/css/jupyter.css
   - assets/css/jupyter-grade3.css
   - assets/css/jupyter-monokai.css
-  - assets/css/mdb.min.css
   - assets/css/mdb.min.css.map
   - assets/js/bootstrap.bundle.min.js.map
   - assets/js/bootstrap-toc.min.js
