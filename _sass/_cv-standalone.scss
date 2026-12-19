@@ -337,6 +337,59 @@
   }
 }
 
+// The side rails need room for section names and long date ranges.
+@media screen and (max-width: 991.98px) {
+  .cv-standalone {
+    .cv-download-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 0.5em;
+      padding-right: 0;
+
+      .btn-cv-download {
+        margin-left: 0;
+      }
+    }
+
+    .cv-content {
+      overflow-wrap: anywhere;
+
+      p,
+      ul,
+      h1,
+      h2,
+      h3,
+      #cvnote,
+      #email,
+      #webaddress,
+      ol.bibliography li p,
+      ol.bibliography li .publication-entry {
+        left: auto;
+        width: auto;
+      }
+
+      h1 {
+        font-size: clamp(1.9em, 5vw, 3em);
+        line-height: 1.1;
+      }
+
+      h2,
+      h3 {
+        top: auto;
+        height: auto;
+        text-align: left;
+      }
+
+      p code {
+        position: static;
+        display: block;
+        text-align: left;
+      }
+    }
+  }
+}
+
 // Dark mode styles for CV (HTML only, not PDF)
 html[data-theme="dark"] {
   .cv-standalone {
