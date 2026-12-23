@@ -18,7 +18,7 @@ jobs:
     name: Site and CV validation
     runs-on: ubuntu-24.04-arm
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           fetch-depth: 2
@@ -65,7 +65,7 @@ jobs:
 
       - name: Upload PDF visual differences
         if: failure()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: cv-pdf-visual-differences
           path: tmp/pdfs/visual-diffs
@@ -74,7 +74,7 @@ jobs:
 
       - name: Upload browser visual differences
         if: failure()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: browser-visual-differences
           path: tmp/browser/visual-diffs
