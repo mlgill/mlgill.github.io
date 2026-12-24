@@ -59,7 +59,7 @@ test("visual comparison ignores color-level raster variation and detects icon or
   );
 });
 
-test("a mobile CV visitor can override the system in either direction and keep a dark footer", async () => {
+test("a mobile CV visitor keeps light mode through home, Back and reload, and dark mode on publications", async () => {
   const server = await startSiteServer();
   let browser;
   try {
@@ -93,6 +93,7 @@ test("a mobile CV visitor can override the system in either direction and keep a
         charcoal,
         "rgb(232, 232, 232)",
       ]);
+      assert.equal(await page.$eval("#light-toggle", (button) => button.getAttribute("aria-pressed")), String(dark));
     };
 
     await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }]);
@@ -100,7 +101,14 @@ test("a mobile CV visitor can override the system in either direction and keep a
     await checkTheme(true);
     await tapTheme();
     await checkTheme(false);
+    await Promise.all([page.waitForNavigation(), page.tap('#navbarNav a[href="/"]')]);
+    assert.equal(page.url(), server.origin + "/");
+    await checkTheme(false);
+    await page.goBack();
+    assert.equal(page.url(), server.origin + "/cv/");
+    await checkTheme(false);
     await page.reload();
+    assert.equal(page.url(), server.origin + "/cv/");
     await checkTheme(false);
     await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "light" }]);
     await tapTheme();
