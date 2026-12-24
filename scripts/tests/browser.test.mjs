@@ -4,8 +4,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { PNG } from "pngjs";
+import puppeteer from "puppeteer";
 
-import { browserActualRoot, browserBaselineRoot, browserDiffRoot, captureBrowserScreenshots } from "./helpers/browser.mjs";
+import { browserActualRoot, browserBaselineRoot, browserDiffRoot, captureBrowserScreenshots, startSiteServer } from "./helpers/browser.mjs";
 import { compareScreenshotPixels, maximumVisualDifferenceRatio } from "./helpers/visual-comparison.mjs";
 
 test("visual comparison ignores color-level raster variation and detects icon or text changes", () => {
@@ -56,6 +57,72 @@ test("visual comparison ignores color-level raster variation and detects icon or
       Math.floor(expected.width * expected.height * maximumVisualDifferenceRatio),
     "a one-pixel text shift must remain visible to the comparison"
   );
+});
+
+test("fixed footer covers a fractional viewport seam without moving its text", async () => {
+  const server = await startSiteServer();
+  let browser;
+  try {
+    browser = await puppeteer.launch({
+      headless: true,
+      args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-gpu"],
+    });
+    for (const theme of ["light", "dark"]) {
+      const page = await browser.newPage();
+      await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+      await page.setRequestInterception(true);
+      page.on("request", (request) => {
+        if (new URL(request.url()).origin === server.origin) request.continue();
+        else request.abort();
+      });
+
+      await page.evaluateOnNewDocument((selectedTheme) => localStorage.setItem("theme", selectedTheme), theme);
+      await page.goto(server.origin, { waitUntil: "domcontentloaded" });
+      await page.waitForFunction((selectedTheme) => document.documentElement.dataset.theme === selectedTheme, {}, theme);
+      await page.addStyleTag({
+        content: "body { background: rgb(255, 0, 255) !important; min-height: 200vh; } footer.fixed-bottom { transition: none !important; }",
+      });
+      await page.evaluate(() => document.fonts.ready);
+      const footer = await page.$("footer.fixed-bottom");
+      assert.ok(footer, "The homepage must render a fixed footer");
+      const baseline = await footer.evaluate((element) => {
+        const { height, bottom } = element.getBoundingClientRect();
+        const color = getComputedStyle(element).backgroundColor.match(/\d+/g).slice(0, 3).map(Number);
+        return { height, bottom, color };
+      });
+      assert.equal(baseline.bottom, 844);
+
+      // Simulate a transient gap at the fixed-position layer. This tests the
+      // paint guard, not the native Safari toolbar/compositor animation.
+      for (const offset of [0.5, 2, 6]) {
+        await page.evaluate((amount) => {
+          window.scrollTo(0, 300 + amount);
+          document.querySelector("footer.fixed-bottom").style.bottom = `${amount}px`;
+        }, offset);
+        const geometry = await footer.evaluate((element) => {
+          const { height, bottom } = element.getBoundingClientRect();
+          return { height, bottom };
+        });
+        assert.equal(geometry.height, baseline.height);
+        assert.ok(Math.abs(geometry.bottom - (baseline.bottom - offset)) < 0.05, JSON.stringify({ theme, offset, baseline, geometry }));
+        const screenshot = PNG.sync.read(Buffer.from(await page.screenshot()));
+        const i = ((screenshot.height - 1) * screenshot.width + 3) * 4;
+        assert.deepEqual([...screenshot.data.subarray(i, i + 3)], baseline.color, `${theme}: gap at ${offset}px`);
+      }
+
+      // A negative control ensures the test actually exposes the page
+      // when the paint guard is removed.
+      await footer.evaluate((element) => (element.style.boxShadow = "none"));
+      const withoutGuard = PNG.sync.read(Buffer.from(await page.screenshot()));
+      const i = ((withoutGuard.height - 1) * withoutGuard.width + 3) * 4;
+      assert.notDeepEqual([...withoutGuard.data.subarray(i, i + 3)], baseline.color);
+      await footer.dispose();
+      await page.close();
+    }
+  } finally {
+    await browser?.close();
+    await server.close();
+  }
 });
 
 test("representative website views match reviewed browser baselines", async (t) => {
