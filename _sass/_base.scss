@@ -411,6 +411,18 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+#light-toggle:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+  #light-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 // Social (bottom)
 
 .social {
@@ -509,8 +521,7 @@ footer.fixed-bottom {
     color: var(--global-footer-link-color);
 
     &:hover {
-      color: var(--global-theme-color);
-      text-decoration: none;
+      text-decoration: underline;
     }
   }
 }

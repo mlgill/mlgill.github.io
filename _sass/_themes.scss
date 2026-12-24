@@ -53,17 +53,17 @@
   --global-danger-block-text: #600;
   --global-danger-block-title: #c00;
 
-  #light-toggle-system {
-    padding-left: 10px;
-    padding-top: 12px;
+  #light-toggle-light,
+  #light-toggle-dark {
     display: block;
+
+    @media (min-width: 576px) {
+      padding-left: 10px;
+      padding-top: 12px;
+    }
   }
 
   #light-toggle-dark {
-    display: none;
-  }
-
-  #light-toggle-light {
     display: none;
   }
 
@@ -95,9 +95,6 @@ html[data-theme="dark"] {
   --global-theme-color: #{design.$cyan-color};
   --global-hover-color: #{design.$cyan-color};
   --global-hover-text-color: #{design.$white-color};
-  --global-footer-bg-color: #{design.$grey-color-light};
-  --global-footer-text-color: #{design.$grey-color-dark};
-  --global-footer-link-color: #{design.$black-color};
   --global-distill-app-color: #{design.$grey-color-light};
   --global-divider-color: #424246;
   --global-card-bg-color: #{design.$grey-900};
@@ -140,41 +137,12 @@ html[data-theme="dark"] {
   .only-dark {
     display: block;
   }
-}
-
-html[data-theme-setting="dark"] {
-  #light-toggle-system {
-    display: none;
-  }
 
   #light-toggle-dark {
-    padding-left: 10px;
-    padding-top: 12px;
     display: block;
   }
 
   #light-toggle-light {
     display: none;
-  }
-
-  #back-to-top {
-    color: var(--global-back-to-top-text-color);
-    background: var(--global-back-to-top-bg-color);
-  }
-}
-
-html[data-theme-setting="light"] {
-  #light-toggle-system {
-    display: none;
-  }
-
-  #light-toggle-dark {
-    display: none;
-  }
-
-  #light-toggle-light {
-    padding-left: 10px;
-    padding-top: 12px;
-    display: block;
   }
 }

@@ -59,6 +59,60 @@ test("visual comparison ignores color-level raster variation and detects icon or
   );
 });
 
+test("a mobile CV visitor can override the system in either direction and keep a dark footer", async () => {
+  const server = await startSiteServer();
+  let browser;
+  try {
+    browser = await puppeteer.launch({ headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-gpu"] });
+    const page = await browser.newPage();
+    await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+    await page.setRequestInterception(true);
+    page.on("request", (request) => {
+      if (new URL(request.url()).origin === server.origin) request.continue();
+      else request.abort();
+    });
+
+    // The offline renderer blocks Bootstrap's CDN-hosted jQuery dependency.
+    // Start with its expanded menu, then tap the actual theme button.
+    const tapTheme = async () => {
+      await page.$eval("#navbarNav", (nav) => nav.classList.add("show"));
+      await page.tap("#light-toggle");
+    };
+    const checkTheme = async (dark) => {
+      await page.waitForFunction(
+        () => !document.getAnimations().some((animation) => animation instanceof CSSTransition && animation.playState === "running")
+      );
+      const colors = await page.evaluate(() => {
+        const style = (selector) => getComputedStyle(document.querySelector(selector));
+        return [style("body").backgroundColor, style(".active .nav-link").color, style("footer").backgroundColor, style("footer .container").color];
+      });
+      const charcoal = "rgb(28, 28, 29)";
+      assert.deepEqual(colors, [
+        dark ? charcoal : "rgb(255, 255, 255)",
+        dark ? "rgb(76, 201, 240)" : "rgb(136, 0, 0)",
+        charcoal,
+        "rgb(232, 232, 232)",
+      ]);
+    };
+
+    await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }]);
+    await page.goto(server.origin + "/cv/");
+    await checkTheme(true);
+    await tapTheme();
+    await checkTheme(false);
+    await page.reload();
+    await checkTheme(false);
+    await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "light" }]);
+    await tapTheme();
+    await checkTheme(true);
+    await page.goto(server.origin + "/publications/");
+    await checkTheme(true);
+  } finally {
+    await browser?.close();
+    await server.close();
+  }
+});
+
 test("fixed footer covers a fractional viewport seam without moving its text", async () => {
   const server = await startSiteServer();
   let browser;
