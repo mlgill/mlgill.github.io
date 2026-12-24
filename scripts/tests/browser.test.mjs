@@ -141,7 +141,7 @@ test("a mobile CV visitor keeps light mode through home, Back and reload, and da
   }
 });
 
-test("fixed footer covers a fractional viewport seam without moving its text", async () => {
+test("scrolled mobile content stays hidden above the fixed header and below the footer", async () => {
   const server = await startSiteServer();
   let browser;
   try {
@@ -161,44 +161,58 @@ test("fixed footer covers a fractional viewport seam without moving its text", a
       await page.evaluateOnNewDocument((selectedTheme) => localStorage.setItem("theme", selectedTheme), theme);
       await page.goto(server.origin, { waitUntil: "domcontentloaded" });
       await page.waitForFunction((selectedTheme) => document.documentElement.dataset.theme === selectedTheme, {}, theme);
-      await page.addStyleTag({
-        content: "body { background: rgb(255, 0, 255) !important; min-height: 200vh; } footer.fixed-bottom { transition: none !important; }",
-      });
+      await page.addStyleTag({ content: "body { background: magenta !important; min-height: 200vh; }" });
       await page.evaluate(() => document.fonts.ready);
-      const footer = await page.$("footer.fixed-bottom");
-      assert.ok(footer, "The homepage must render a fixed footer");
-      const baseline = await footer.evaluate((element) => {
-        const { height, bottom } = element.getBoundingClientRect();
-        const color = getComputedStyle(element).backgroundColor.match(/\d+/g).slice(0, 3).map(Number);
-        return { height, bottom, color };
-      });
-      assert.equal(baseline.bottom, 844);
-
-      // Simulate a transient gap at the fixed-position layer. This tests the
-      // paint guard, not the native Safari toolbar/compositor animation.
-      for (const offset of [0.5, 2, 6]) {
-        await page.evaluate((amount) => {
-          window.scrollTo(0, 300 + amount);
-          document.querySelector("footer.fixed-bottom").style.bottom = `${amount}px`;
-        }, offset);
-        const geometry = await footer.evaluate((element) => {
-          const { height, bottom } = element.getBoundingClientRect();
-          return { height, bottom };
+      const geometry = () =>
+        page.evaluate(() => {
+          const nav = document.querySelector("#navbar").getBoundingClientRect();
+          const footer = document.querySelector("footer.fixed-bottom").getBoundingClientRect();
+          return { top: nav.top, bottom: footer.bottom, navHeight: nav.height, footerHeight: footer.height };
         });
-        assert.equal(geometry.height, baseline.height);
-        assert.ok(Math.abs(geometry.bottom - (baseline.bottom - offset)) < 0.05, JSON.stringify({ theme, offset, baseline, geometry }));
-        const screenshot = PNG.sync.read(Buffer.from(await page.screenshot()));
-        const i = ((screenshot.height - 1) * screenshot.width + 3) * 4;
-        assert.deepEqual([...screenshot.data.subarray(i, i + 3)], baseline.color, `${theme}: gap at ${offset}px`);
+      const headerColor = theme === "light" ? [255, 255, 255] : [28, 28, 29];
+      const footerColor = [28, 28, 29];
+      const pixel = (image, x, y) => {
+        const i = (y * image.width + x) * 4;
+        return [...image.data.subarray(i, i + 3)];
+      };
+
+      const displace = (offset) =>
+        page.evaluate((amount) => {
+          window.scrollTo(0, 300 + amount);
+          document.querySelector("header.fixed-top").style.transform = `translateY(${amount}px)`;
+          document.querySelector("footer.fixed-bottom").style.transform = `translateY(-${amount}px)`;
+        }, offset);
+      for (const expanded of [false, true]) {
+        // Bootstrap's CDN dependency is blocked in the offline renderer.
+        await page.$eval("#navbarNav", (menu, open) => menu.classList.toggle("show", open), expanded);
+        await displace(0);
+        const baseline = await geometry();
+        assert.equal(baseline.top, 0);
+        assert.equal(baseline.bottom, 844);
+
+        // Displace the fixed layers over scrolled content. This simulates the
+        // exposed strips, not the native Safari toolbar animation.
+        for (const offset of expanded ? [48] : [0.5, 2, 6, 20, 48]) {
+          await displace(offset);
+          assert.deepEqual(await geometry(), { ...baseline, top: offset, bottom: 844 - offset });
+          const image = PNG.sync.read(Buffer.from(await page.screenshot()));
+          for (const x of [3, image.width / 2, image.width - 4]) {
+            for (let y = 0; y < Math.floor(offset * 3); y++) {
+              const label = `${theme}, expanded=${expanded}, gap=${offset}px, pixel ${x},${y}`;
+              assert.deepEqual(pixel(image, x, y), headerColor, "Above header: " + label);
+              assert.deepEqual(pixel(image, x, image.height - 1 - y), footerColor, "Below footer: " + label);
+            }
+          }
+        }
       }
 
-      // A negative control ensures the test actually exposes the page
-      // when the paint guard is removed.
-      await footer.evaluate((element) => (element.style.boxShadow = "none"));
-      const withoutGuard = PNG.sync.read(Buffer.from(await page.screenshot()));
-      const i = ((withoutGuard.height - 1) * withoutGuard.width + 3) * 4;
-      assert.notDeepEqual([...withoutGuard.data.subarray(i, i + 3)], baseline.color);
-      await footer.dispose();
+      // Confirm both edges really expose the page without the extensions.
+      await page.addStyleTag({
+        content: "header.fixed-top::before, footer.fixed-bottom::after { content: none; }",
+      });
+      const exposed = PNG.sync.read(Buffer.from(await page.screenshot()));
+      assert.deepEqual(pixel(exposed, 3, 0), [255, 0, 255]);
+      assert.deepEqual(pixel(exposed, 3, exposed.height - 1), [255, 0, 255]);
       await page.close();
     }
   } finally {
