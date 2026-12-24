@@ -6,13 +6,15 @@
 @use "design-system" as design;
 
 :root {
-  color-scheme: light;
+  // The site supplies both palettes. Keep the browser from darkening light mode again.
+  color-scheme: only light;
   --global-bg-color: #{design.$white-color};
   --global-code-bg-color: #{design.$code-bg-color-light};
   --global-text-color: #{design.$black-color};
   --global-text-color-light: #{design.$grey-color};
-  --global-theme-color: #880000;
-  --global-hover-color: #880000;
+  --site-accent: #880000;
+  --global-theme-color: var(--site-accent);
+  --global-hover-color: var(--site-accent);
   --global-hover-text-color: #{design.$white-color};
   --global-footer-bg-color: #{design.$grey-color-dark};
   --global-footer-text-color: #{design.$grey-color-light};
@@ -87,13 +89,12 @@
 }
 
 html[data-theme="dark"] {
-  color-scheme: dark;
+  color-scheme: only dark;
   --global-bg-color: #{design.$grey-color-dark};
   --global-code-bg-color: #{design.$code-bg-color-dark};
   --global-text-color: #{design.$grey-color-light};
   --global-text-color-light: #{design.$grey-color};
-  --global-theme-color: #{design.$cyan-color};
-  --global-hover-color: #{design.$cyan-color};
+  --site-accent: #{design.$cyan-color};
   --global-hover-text-color: #{design.$white-color};
   --global-distill-app-color: #{design.$grey-color-light};
   --global-divider-color: #424246;

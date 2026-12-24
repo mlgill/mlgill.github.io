@@ -96,6 +96,22 @@ test("a mobile CV visitor keeps light mode through home, Back and reload, and da
       assert.equal(await page.$eval("#light-toggle", (button) => button.getAttribute("aria-pressed")), String(dark));
     };
 
+    const checkHomeAccents = async (dark) => {
+      const accent = dark ? [76, 201, 240] : [136, 0, 0];
+      for (const selector of ['.desc a[href*="nvidia.com"]', 'article a[href*="palmer-lab"]', "#progress"]) {
+        const color = await page.$eval(selector, (element) => getComputedStyle(element).color);
+        assert.equal(color, "rgb(" + accent.join(", ") + ")", selector);
+      }
+
+      // The offline renderer blocks the scroll script's CDN dependency. Fill the
+      // native control halfway and sample its painted value, not just its CSS.
+      const progress = await page.$("#progress");
+      await progress.evaluate((bar) => (bar.value = bar.max / 2));
+      const image = PNG.sync.read(Buffer.from(await progress.screenshot()));
+      const pixel = 4 * Math.floor(image.width / 4);
+      assert.deepEqual([...image.data.subarray(pixel, pixel + 3)], accent, "Reading progress fill");
+    };
+
     await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }]);
     await page.goto(server.origin + "/cv/");
     await checkTheme(true);
@@ -104,6 +120,7 @@ test("a mobile CV visitor keeps light mode through home, Back and reload, and da
     await Promise.all([page.waitForNavigation(), page.tap('#navbarNav a[href="/"]')]);
     assert.equal(page.url(), server.origin + "/");
     await checkTheme(false);
+    await checkHomeAccents(false);
     await page.goBack();
     assert.equal(page.url(), server.origin + "/cv/");
     await checkTheme(false);
@@ -115,6 +132,9 @@ test("a mobile CV visitor keeps light mode through home, Back and reload, and da
     await checkTheme(true);
     await page.goto(server.origin + "/publications/");
     await checkTheme(true);
+    await page.goto(server.origin + "/");
+    await checkTheme(true);
+    await checkHomeAccents(true);
   } finally {
     await browser?.close();
     await server.close();
