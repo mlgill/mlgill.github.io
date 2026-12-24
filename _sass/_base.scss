@@ -493,6 +493,9 @@ ul.task-list input[type="checkbox"] {
 // Footer
 footer.fixed-bottom {
   background-color: var(--global-footer-bg-color);
+  // Safari can briefly expose a seam as its bottom toolbar changes height.
+  // Extend only the paint, not the footer's layout or back-to-top offset.
+  box-shadow: 0 8px 0 var(--global-footer-bg-color);
   font-size: 0.75rem;
 
   .container {
