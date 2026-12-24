@@ -39,10 +39,10 @@ table {
 
 a,
 table.table a {
-  color: var(--global-theme-color);
+  color: var(--site-accent);
 
   &:hover {
-    color: var(--global-theme-color);
+    color: var(--site-accent);
     text-decoration: underline;
   }
 
@@ -1232,7 +1232,7 @@ progress {
   background-color: transparent;
 
   /* Progress bar value for IE10  */
-  color: var(--global-theme-color);
+  color: var(--site-accent);
 }
 
 progress::-webkit-progress-bar {
@@ -1240,11 +1240,11 @@ progress::-webkit-progress-bar {
 }
 
 progress::-webkit-progress-value {
-  background-color: var(--global-theme-color);
+  background-color: var(--site-accent);
 }
 
 progress::-moz-progress-bar {
-  background-color: var(--global-theme-color);
+  background-color: var(--site-accent);
 }
 
 .progress-container {
@@ -1258,7 +1258,7 @@ progress::-moz-progress-bar {
 }
 
 .progress-bar {
-  background-color: var(--global-theme-color);
+  background-color: var(--site-accent);
   width: 0%;
   display: block;
   height: inherit;
