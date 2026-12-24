@@ -246,6 +246,30 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// Safari can reveal scrolled content beyond fixed bars as its toolbars move.
+// Paint outward without moving controls or adding safe-area padding. Keep
+// the upper extension outside the navbar's translucent layer.
+header.fixed-top::before,
+footer.fixed-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+header.fixed-top::before {
+  bottom: 100%;
+  height: max(64px, env(safe-area-inset-top, 0px));
+  background-color: var(--global-bg-color);
+}
+
+footer.fixed-bottom::after {
+  top: 100%;
+  height: max(64px, env(safe-area-inset-bottom, 0px));
+  background-color: var(--global-footer-bg-color);
+}
+
 // Navbar customization
 
 .navbar {
@@ -505,9 +529,6 @@ ul.task-list input[type="checkbox"] {
 // Footer
 footer.fixed-bottom {
   background-color: var(--global-footer-bg-color);
-  // Safari can briefly expose a seam as its bottom toolbar changes height.
-  // Extend only the paint, not the footer's layout or back-to-top offset.
-  box-shadow: 0 8px 0 var(--global-footer-bg-color);
   font-size: 0.75rem;
 
   .container {
