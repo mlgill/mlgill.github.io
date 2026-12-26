@@ -141,9 +141,11 @@
 </header>
 {% if site.enable_progressbar %}
   <!-- Scrolling Progress Bar -->
-  <progress id="progress" value="0">
+  {% if page.cv_type == 'concise' %}<section aria-label="Reading progress">{% endif %}
+  <progress id="progress" value="0"{% if page.cv_type == 'concise' %} aria-label="Page scrolled"{% endif %}>
     <div class="progress-container">
       <span class="progress-bar"></span>
     </div>
   </progress>
+  {% if page.cv_type == 'concise' %}</section>{% endif %}
 {% endif %}

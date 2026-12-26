@@ -444,6 +444,20 @@ html[data-theme="dark"] {
   }
 }
 
+// Keep small text on the concise web CV above 4.5:1 contrast.
+@media screen {
+  html:not([data-theme="dark"]) .cv-concise .cv-content {
+    code, #email, #webaddress, #cvnote { color: #767676; }
+    a.pres-slides { color: #B26205; }
+    a.pres-abstract { color: #07819E; }
+  }
+
+  html[data-theme="dark"] .cv-concise .cv-content {
+    a.project-code { color: #A167E7; }
+    a.pres-video { color: #E84B57; }
+  }
+}
+
 // Print styles for CV
 @media print {
   .cv-standalone {
