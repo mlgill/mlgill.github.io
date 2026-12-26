@@ -15,7 +15,7 @@ on:
         required: false
 
 env:
-  URL: ""
+  URL: ${{ inputs.url }}
 
 jobs:
   check:
@@ -30,23 +30,20 @@ jobs:
           bundler-cache: true
       - name: Build site 🔧
         run: bash scripts/site.sh build production
-      - name: Get Chromium version 🌐
-        # https://github.com/GoogleChromeLabs/chrome-for-testing?tab=readme-ov-file#other-api-endpoints
-        run: |
-          CHROMIUM_VERSION=$(wget -qO- https://googlechromelabs.github.io/chrome-for-testing/LATEST_RELEASE_STABLE | cut -d. -f1)
-          echo "Chromium version: $CHROMIUM_VERSION"
-          echo "CHROMIUM_VERSION=$CHROMIUM_VERSION" >> $GITHUB_ENV
       - name: Setup Chrome 🌐
         id: setup-chrome
         uses: browser-actions/setup-chrome@v2
         with:
-          chrome-version: ${{ env.CHROMIUM_VERSION }}
+          chrome-version: stable
+          install-chromedriver: true
       - name: Install accessibility tools
         run: |
-          npm install --prefix "$RUNNER_TEMP/axe" "chromedriver@$CHROMIUM_VERSION" @axe-core/cli http-server
+          npm install --prefix "$RUNNER_TEMP/axe" @axe-core/cli http-server
           echo "$RUNNER_TEMP/axe/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Run axe 🪓
         # https://github.com/dequelabs/axe-core-npm/tree/develop/packages/cli
         run: |
           http-server _site/ &
-          axe --chromedriver-path "$RUNNER_TEMP/axe/node_modules/chromedriver/bin/chromedriver" http://localhost:8080/${{ github.event.inputs.url || env.URL }} --load-delay=1500 --exit
+          axe --chrome-path "${{ steps.setup-chrome.outputs.chrome-path }}" \
+            --chromedriver-path "${{ steps.setup-chrome.outputs.chromedriver-path }}" \
+            "http://localhost:8080/$URL" --load-delay=1500 --exit
