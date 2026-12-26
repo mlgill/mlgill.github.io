@@ -1,31 +1,32 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
 
-// Toggle through light, dark, and system theme settings.
+// A click always switches away from the visible theme, even in system mode.
 let toggleThemeSetting = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    setThemeSetting("light");
-  } else if (themeSetting == "light") {
-    setThemeSetting("dark");
-  } else {
-    setThemeSetting("system");
-  }
+  setThemeSetting(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 };
 
-// Change the theme setting and apply the theme.
 let setThemeSetting = (themeSetting) => {
   localStorage.setItem("theme", themeSetting);
-
-  document.documentElement.setAttribute("data-theme-setting", themeSetting);
-
+  transTheme();
   applyTheme();
+};
+
+let updateThemeButton = () => {
+  const button = document.getElementById("light-toggle");
+  if (!button) return;
+  const dark = document.documentElement.dataset.theme === "dark";
+  button.setAttribute("aria-pressed", String(dark));
+  button.title = dark ? "Switch to light mode" : "Switch to dark mode";
 };
 
 // Apply the computed dark or light theme to the website.
 let applyTheme = () => {
-  let theme = determineComputedTheme();
+  const setting = determineThemeSetting();
+  const theme = determineComputedTheme(setting);
+  document.documentElement.dataset.themeSetting = setting;
+  document.documentElement.dataset.theme = theme;
+  updateThemeButton();
 
-  transTheme();
   setHighlight(theme);
   setGiscusTheme(theme);
   setSearchTheme(theme);
@@ -54,8 +55,6 @@ let applyTheme = () => {
   if (typeof vegaEmbed !== "undefined") {
     setVegaLiteTheme(theme);
   }
-
-  document.documentElement.setAttribute("data-theme", theme);
 
   // Add class to tables.
   let tables = document.getElementsByTagName("table");
@@ -251,48 +250,34 @@ let transTheme = () => {
   }, 500);
 };
 
-// Determine the expected state of the theme toggle, which can be "dark", "light", or
-// "system". Default is "system".
+// Only an explicit choice overrides the system. Do not save an inferred default.
 let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
-  if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
-    themeSetting = "light";
-  }
-  return themeSetting;
+  const saved = localStorage.getItem("theme");
+  return saved === "light" || saved === "dark" ? saved : "system";
 };
 
-// Determine the computed theme, which can be "dark" or "light". If the theme setting is
-// "system", the computed theme is determined based on the user's system preference.
-let determineComputedTheme = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    const userPref = window.matchMedia;
-    if (userPref && userPref("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    } else {
-      return "light";
-    }
-  } else {
-    return themeSetting;
-  }
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+let determineComputedTheme = (setting = determineThemeSetting()) => {
+  if (setting !== "system") return setting;
+  return systemDark.matches ? "dark" : "light";
 };
 
 let initTheme = () => {
-  let themeSetting = determineThemeSetting();
+  applyTheme();
 
-  setThemeSetting(themeSetting);
-
-  // Add event listener to the theme toggle button.
-  document.addEventListener("DOMContentLoaded", function () {
-    const mode_toggle = document.getElementById("light-toggle");
-
-    mode_toggle.addEventListener("click", function () {
-      toggleThemeSetting();
-    });
+  document.addEventListener("DOMContentLoaded", () => {
+    updateThemeButton();
+    document.getElementById("light-toggle")?.addEventListener("click", toggleThemeSetting);
   });
 
-  // Add event listener to the system theme preference change.
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
-    applyTheme();
+  systemDark.addEventListener("change", () => {
+    if (determineThemeSetting() === "system") applyTheme();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) applyTheme();
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key === "theme" || event.key === null) applyTheme();
   });
 };

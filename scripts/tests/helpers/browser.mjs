@@ -228,7 +228,7 @@ async function captureCase(browser, origin, route, viewport, theme, outputFile) 
   }
 }
 
-async function startSiteServer() {
+export async function startSiteServer() {
   const server = http.createServer((request, response) => {
     try {
       const requestUrl = new URL(request.url, "http://127.0.0.1");

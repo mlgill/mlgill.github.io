@@ -39,10 +39,10 @@ table {
 
 a,
 table.table a {
-  color: var(--global-theme-color);
+  color: var(--site-accent);
 
   &:hover {
-    color: var(--global-theme-color);
+    color: var(--site-accent);
     text-decoration: underline;
   }
 
@@ -246,6 +246,30 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// Safari can reveal scrolled content beyond fixed bars as its toolbars move.
+// Paint outward without moving controls or adding safe-area padding. Keep
+// the upper extension outside the navbar's translucent layer.
+header.fixed-top::before,
+footer.fixed-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+header.fixed-top::before {
+  bottom: 100%;
+  height: max(64px, env(safe-area-inset-top, 0px));
+  background-color: var(--global-bg-color);
+}
+
+footer.fixed-bottom::after {
+  top: 100%;
+  height: max(64px, env(safe-area-inset-bottom, 0px));
+  background-color: var(--global-footer-bg-color);
+}
+
 // Navbar customization
 
 .navbar {
@@ -411,6 +435,18 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+#light-toggle:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+  #light-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 // Social (bottom)
 
 .social {
@@ -506,8 +542,7 @@ footer.fixed-bottom {
     color: var(--global-footer-link-color);
 
     &:hover {
-      color: var(--global-theme-color);
-      text-decoration: none;
+      text-decoration: underline;
     }
   }
 }
@@ -1218,7 +1253,7 @@ progress {
   background-color: transparent;
 
   /* Progress bar value for IE10  */
-  color: var(--global-theme-color);
+  color: var(--site-accent);
 }
 
 progress::-webkit-progress-bar {
@@ -1226,11 +1261,11 @@ progress::-webkit-progress-bar {
 }
 
 progress::-webkit-progress-value {
-  background-color: var(--global-theme-color);
+  background-color: var(--site-accent);
 }
 
 progress::-moz-progress-bar {
-  background-color: var(--global-theme-color);
+  background-color: var(--site-accent);
 }
 
 .progress-container {
@@ -1244,7 +1279,7 @@ progress::-moz-progress-bar {
 }
 
 .progress-bar {
-  background-color: var(--global-theme-color);
+  background-color: var(--site-accent);
   width: 0%;
   display: block;
   height: inherit;

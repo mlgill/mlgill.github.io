@@ -2,6 +2,13 @@
 <!-- Metadata, OpenGraph and Schema.org -->
 {% include metadata.liquid %}
 
+{% if site.enable_darkmode %}
+  <meta name="color-scheme" content="light dark">
+{% endif %}
+{% if site.footer_fixed %}
+  <meta name="theme-color" content="#1c1c1d">
+{% endif %}
+
 <!-- Bootstrap & MDB -->
 <link rel="stylesheet" href="{{ '/assets/css/bootstrap.min.css' | relative_url | bust_file_cache }}">
 <link
