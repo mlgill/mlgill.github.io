@@ -15,12 +15,12 @@ on:
         required: false
 
 env:
-  URL: ""
+  URL: ${{ inputs.url }}
 
 jobs:
   check:
     # available images: https://github.com/actions/runner-images#available-images
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
@@ -30,24 +30,25 @@ jobs:
           bundler-cache: true
       - name: Build site 🔧
         run: bash scripts/site.sh build production
-      - name: Get Chromium version 🌐
-        # https://github.com/GoogleChromeLabs/chrome-for-testing?tab=readme-ov-file#other-api-endpoints
+      - name: Identify the runner's sandboxed Chrome
+        id: browser
         run: |
-          CHROMIUM_VERSION=$(wget -qO- https://googlechromelabs.github.io/chrome-for-testing/LATEST_RELEASE_STABLE | cut -d. -f1)
-          echo "Chromium version: $CHROMIUM_VERSION"
-          echo "CHROMIUM_VERSION=$CHROMIUM_VERSION" >> $GITHUB_ENV
-      - name: Setup Chrome 🌐
+          echo "path=$(command -v google-chrome)" >> "$GITHUB_OUTPUT"
+          echo "version=$(google-chrome --product-version)" >> "$GITHUB_OUTPUT"
+      - name: Set up matching ChromeDriver
         id: setup-chrome
         uses: browser-actions/setup-chrome@v2
         with:
-          chrome-version: ${{ env.CHROMIUM_VERSION }}
-      - name: Install chromedriver 🚗
+          chrome-version: ${{ steps.browser.outputs.version }}
+          install-chromedriver: true
+      - name: Install accessibility tools
         run: |
-          npm install -g chromedriver@$CHROMIUM_VERSION
+          npm install --prefix "$RUNNER_TEMP/axe" @axe-core/cli http-server
+          echo "$RUNNER_TEMP/axe/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Run axe 🪓
         # https://github.com/dequelabs/axe-core-npm/tree/develop/packages/cli
         run: |
-          npm install -g @axe-core/cli
-          npm install -g http-server
           http-server _site/ &
-          axe --chromedriver-path $(npm root -g)/chromedriver/bin/chromedriver http://localhost:8080/${{ github.event.inputs.url || env.URL }} --load-delay=1500 --exit
+          axe --chrome-path "${{ steps.browser.outputs.path }}" \
+            --chromedriver-path "${{ steps.setup-chrome.outputs.chromedriver-path }}" \
+            "http://localhost:8080/$URL" --load-delay=1500 --exit
