@@ -41,13 +41,12 @@ jobs:
         uses: browser-actions/setup-chrome@v2
         with:
           chrome-version: ${{ env.CHROMIUM_VERSION }}
-      - name: Install chromedriver 🚗
+      - name: Install accessibility tools
         run: |
-          npm install -g chromedriver@$CHROMIUM_VERSION
+          npm install --prefix "$RUNNER_TEMP/axe" "chromedriver@$CHROMIUM_VERSION" @axe-core/cli http-server
+          echo "$RUNNER_TEMP/axe/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Run axe 🪓
         # https://github.com/dequelabs/axe-core-npm/tree/develop/packages/cli
         run: |
-          npm install -g @axe-core/cli
-          npm install -g http-server
           http-server _site/ &
-          axe --chromedriver-path $(npm root -g)/chromedriver/bin/chromedriver http://localhost:8080/${{ github.event.inputs.url || env.URL }} --load-delay=1500 --exit
+          axe --chromedriver-path "$RUNNER_TEMP/axe/node_modules/chromedriver/bin/chromedriver" http://localhost:8080/${{ github.event.inputs.url || env.URL }} --load-delay=1500 --exit
