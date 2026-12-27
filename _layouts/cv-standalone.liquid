@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<div class="cv-standalone">
+<div class="cv-standalone{% if page.cv_type == 'concise' %} cv-concise{% endif %}">
   {% if page.cv_pdf_descriptive or page.cv_pdf_concise %}
   <div class="cv-download-buttons">
     {% if page.cv_pdf_concise %}
